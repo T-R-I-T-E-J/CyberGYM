@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CyberGym Attack Capability / Test",
+  "type": "object",
+  "required": ["id", "module", "capability", "target", "expected"],
+  "properties": {
+    "id": {"type": "string"},
+    "module": {"type": "string"},
+    "capability": {"type": "string"},
+    "target": {"type": "string"},
+    "params": {"type": "object"},
+    "expected": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["PASS", "BLOCKED", "ERROR", "UNKNOWN"]},
+        "final_state": {"enum": ["CLEANED_UP", "BLOCKED", "FAILED"]},
+        "verified": {"type": "boolean"},
+        "min_open_ports": {"type": "integer"},
+        "must_not_execute": {"type": "boolean"}
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{"EventID":"4769","Channel":"Security","Computer":"DC1.corp.local","EventData":{"TargetUserName":"attacker@CORP.LOCAL","ServiceName":"MSSQLSvc/db01.corp.local","TicketOptions":"0x40810000","TicketEncryptionType":"0x17","IpAddress":"10.0.0.66"}}
+{"EventID":"4769","Channel":"Security","Computer":"DC1.corp.local","EventData":{"TargetUserName":"attacker@CORP.LOCAL","ServiceName":"HTTP/web01.corp.local","TicketOptions":"0x40810000","TicketEncryptionType":"0x17","IpAddress":"10.0.0.66"}}
+{"EventID":"4769","Channel":"Security","Computer":"DC1.corp.local","EventData":{"TargetUserName":"attacker@CORP.LOCAL","ServiceName":"CIFS/fs01.corp.local","TicketOptions":"0x40810000","TicketEncryptionType":"0x17","IpAddress":"10.0.0.66"}}
+{"EventID":"4769","Channel":"Security","Computer":"DC1.corp.local","EventData":{"TargetUserName":"attacker@CORP.LOCAL","ServiceName":"MSSQLSvc/db02.corp.local","TicketOptions":"0x40810000","TicketEncryptionType":"0x17","IpAddress":"10.0.0.66"}}

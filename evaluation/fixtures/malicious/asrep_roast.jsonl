@@ -1,0 +1,1 @@
+{"EventID":"4768","Channel":"Security","Computer":"DC1.corp.local","EventData":{"TargetUserName":"svc-legacy","TargetDomainName":"CORP.LOCAL","PreAuthType":"0","TicketEncryptionType":"0x17","IpAddress":"10.0.0.66"}}

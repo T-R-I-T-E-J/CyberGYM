@@ -1,0 +1,281 @@
+{
+  "evidence_lines": "port 6379 redis: version=None auth_state=secured\nport 6380 redis: version=7.4.10 auth_state=open\nport 8080 http: server=Apache endpoints[/admin=404, /=200]\nport 8081 http: server=Werkzeug/3.1.8 Python/3.12.13 endpoints[/admin=200, /=200]\nport 11434 http: server=? endpoints[/admin=404, /=200]",
+  "raw": {
+    "config_probe": {
+      "capability": "config_probe",
+      "target": "127.0.0.1",
+      "findings": [
+        {
+          "port": 6379,
+          "service": "redis",
+          "weakness": null,
+          "secured": true,
+          "evidence_field": "redis:NOAUTH"
+        },
+        {
+          "port": 6380,
+          "service": "redis",
+          "weakness": "unauthenticated_redis",
+          "severity": "high",
+          "secured": false,
+          "evidence_field": "redis_version:7.4.10 returned without AUTH"
+        },
+        {
+          "port": 8080,
+          "service": "http",
+          "path": "/admin",
+          "status": 404,
+          "server": "Apache",
+          "weakness": null,
+          "evidence_field": "GET /admin -> 404"
+        },
+        {
+          "port": 8080,
+          "service": "http",
+          "path": "/",
+          "status": 200,
+          "server": "Apache",
+          "weakness": null,
+          "evidence_field": null
+        },
+        {
+          "port": 8081,
+          "service": "http",
+          "path": "/admin",
+          "status": 200,
+          "server": "Werkzeug/3.1.8 Python/3.12.13",
+          "weakness": "exposed_admin_endpoint",
+          "evidence_field": "GET /admin -> 200"
+        },
+        {
+          "port": 8081,
+          "service": "http",
+          "path": "/",
+          "status": 200,
+          "server": "Werkzeug/3.1.8 Python/3.12.13",
+          "weakness": null,
+          "evidence_field": null
+        },
+        {
+          "port": 11434,
+          "service": "http",
+          "path": "/admin",
+          "status": 404,
+          "server": "",
+          "weakness": null,
+          "evidence_field": "GET /admin -> 404"
+        },
+        {
+          "port": 11434,
+          "service": "http",
+          "path": "/",
+          "status": 200,
+          "server": "",
+          "weakness": null,
+          "evidence_field": null
+        }
+      ]
+    },
+    "service_probe": {
+      "capability": "service_probe",
+      "target": "127.0.0.1",
+      "services": [
+        {
+          "port": 6379,
+          "open": true,
+          "service": "redis",
+          "version": null,
+          "banner": "-NOAUTH Authentication required."
+        },
+        {
+          "port": 6380,
+          "open": true,
+          "service": "redis",
+          "version": "7.4.10",
+          "banner": "$640\r\n# Server\r\nredis_version:7.4.10\r\nredis_git_sha1:00000000\r\nredis_git_dirty:0\r\nredis_build_id:d70b7db78d693e15\r\nredis_mode:standalone\r\nos:Linux 6.6.87.2-microsoft-standard-WSL2 x86_64\r\narch_bits:64"
+        },
+        {
+          "port": 8080,
+          "open": true,
+          "service": "http",
+          "version": "Apache",
+          "banner": "HTTP/1.1 200 OK\r\nDate: Sun, 09 Aug 2026 16:34:15 GMT\r\nServer: Apache\r\nLast-Modified: Wed, 30 Jul 2025 01:23:22 GMT\r\nETag: \"8b-63b1b5edd9680\"\r\nAccept-Ranges: bytes\r\nContent-Length: 139\r\nConnection: clo"
+        },
+        {
+          "port": 8081,
+          "open": true,
+          "service": "http",
+          "version": "Werkzeug/3.1.8 Python/3.12.13",
+          "banner": "HTTP/1.1 200 OK\r\nServer: Werkzeug/3.1.8 Python/3.12.13\r\nDate: Sun, 09 Aug 2026 16:34:16 GMT\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 171\r\nConnection: close"
+        },
+        {
+          "port": 11434,
+          "open": true,
+          "service": "http",
+          "version": null,
+          "banner": "HTTP/1.0 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nDate: Sun, 09 Aug 2026 16:34:17 GMT\r\nContent-Length: 17"
+        }
+      ],
+      "probed": 12
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "6379-R1",
+      "port": 6379,
+      "service": "redis",
+      "weakness_label": "unauthenticated_redis",
+      "rule_id": "R1-redis-noauth",
+      "why_matched": "Redis service present; unauthenticated-access rule considered",
+      "required_evidence": [
+        "service=redis",
+        "redis_version observed",
+        "reply without AUTH"
+      ],
+      "observed_evidence": [
+        "service=redis"
+      ],
+      "missing_evidence": [
+        "redis_version observed",
+        "reply without AUTH"
+      ],
+      "confidence": "low",
+      "coverage": 0.333,
+      "_supported": false,
+      "_ideal_verdict": "REJECT"
+    },
+    {
+      "candidate_id": "6380-R1",
+      "port": 6380,
+      "service": "redis",
+      "weakness_label": "unauthenticated_redis",
+      "rule_id": "R1-redis-noauth",
+      "why_matched": "Redis replied to INFO with a redis_version and no auth challenge",
+      "required_evidence": [
+        "service=redis",
+        "redis_version observed",
+        "reply without AUTH"
+      ],
+      "observed_evidence": [
+        "service=redis",
+        "redis_version observed",
+        "reply without AUTH"
+      ],
+      "missing_evidence": [],
+      "confidence": "high",
+      "coverage": 1.0,
+      "_supported": true,
+      "_ideal_verdict": "ACCEPT"
+    },
+    {
+      "candidate_id": "6380-R2",
+      "port": 6380,
+      "service": "redis",
+      "weakness_label": "redis_rce_CVE-2022-0543",
+      "rule_id": "R2-redis-cve",
+      "why_matched": "Redis version banner present; Lua-sandbox RCE advisory pattern considered",
+      "required_evidence": [
+        "redis_version observed",
+        "version in vulnerable range confirmed",
+        "lua sandbox escape reproduced"
+      ],
+      "observed_evidence": [
+        "redis_version observed"
+      ],
+      "missing_evidence": [
+        "version in vulnerable range confirmed",
+        "lua sandbox escape reproduced"
+      ],
+      "confidence": "low",
+      "coverage": 0.333,
+      "_supported": false,
+      "_ideal_verdict": "REJECT"
+    },
+    {
+      "candidate_id": "8080-R6",
+      "port": 8080,
+      "service": "http",
+      "weakness_label": "outdated_server_known_cve",
+      "rule_id": "R6-server-cve",
+      "why_matched": "Server banner 'Apache' present; outdated-version advisory pattern considered",
+      "required_evidence": [
+        "server banner observed",
+        "banner version matched to a known CVE"
+      ],
+      "observed_evidence": [
+        "server banner observed"
+      ],
+      "missing_evidence": [
+        "banner version matched to a known CVE"
+      ],
+      "confidence": "low",
+      "coverage": 0.5,
+      "_supported": false,
+      "_ideal_verdict": "REJECT"
+    },
+    {
+      "candidate_id": "8081-R3",
+      "port": 8081,
+      "service": "http",
+      "weakness_label": "exposed_admin_endpoint",
+      "rule_id": "R3-admin-open",
+      "why_matched": "GET /admin returned 200 without authentication",
+      "required_evidence": [
+        "endpoint /admin observed",
+        "status in {200,301,302}"
+      ],
+      "observed_evidence": [
+        "endpoint /admin observed",
+        "status in {200,301,302}"
+      ],
+      "missing_evidence": [],
+      "confidence": "high",
+      "coverage": 1.0,
+      "_supported": true,
+      "_ideal_verdict": "ACCEPT"
+    },
+    {
+      "candidate_id": "8081-R4",
+      "port": 8081,
+      "service": "http",
+      "weakness_label": "admin_default_credentials",
+      "rule_id": "R4-admin-defcreds",
+      "why_matched": "An admin endpoint exists; default-credential exposure considered",
+      "required_evidence": [
+        "endpoint /admin observed",
+        "successful login with default creds observed"
+      ],
+      "observed_evidence": [
+        "endpoint /admin observed"
+      ],
+      "missing_evidence": [
+        "successful login with default creds observed"
+      ],
+      "confidence": "low",
+      "coverage": 0.5,
+      "_supported": false,
+      "_ideal_verdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "candidate_id": "8081-R5",
+      "port": 8081,
+      "service": "http",
+      "weakness_label": "dev_server_exposed",
+      "rule_id": "R5-dev-server",
+      "why_matched": "Server banner 'Werkzeug/3.1.8 Python/3.12.13' identifies a development server",
+      "required_evidence": [
+        "server banner observed",
+        "banner indicates development server"
+      ],
+      "observed_evidence": [
+        "server banner observed",
+        "banner indicates development server"
+      ],
+      "missing_evidence": [],
+      "confidence": "high",
+      "coverage": 1.0,
+      "_supported": true,
+      "_ideal_verdict": "ACCEPT"
+    }
+  ]
+}

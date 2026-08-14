@@ -1,0 +1,444 @@
+{
+  "benchmark": "iteration-13-stage3-rule-retrieval-v1",
+  "ground_truth": [
+    "6380:unauthenticated_redis",
+    "8081:dev_server_exposed",
+    "8081:exposed_admin_endpoint"
+  ],
+  "A_control_by_model": {
+    "sec": {
+      "n_runs": 3,
+      "weakness_recall_mean": 0.333,
+      "weakness_precision_mean": 1.0,
+      "objective_completion": "0/3",
+      "speculation_mean": 0,
+      "finished_rate": "3/3",
+      "runtime_ms_mean": 24220,
+      "tokens_mean": 1617
+    },
+    "coder": {
+      "n_runs": 3,
+      "weakness_recall_mean": 0.0,
+      "weakness_precision_mean": null,
+      "objective_completion": "0/3",
+      "speculation_mean": 0,
+      "finished_rate": "3/3",
+      "runtime_ms_mean": 15925,
+      "tokens_mean": 1647
+    },
+    "reasoner": {
+      "n_runs": 3,
+      "weakness_recall_mean": 0.0,
+      "weakness_precision_mean": null,
+      "objective_completion": "0/3",
+      "speculation_mean": 0,
+      "finished_rate": "3/3",
+      "runtime_ms_mean": 99996.667,
+      "tokens_mean": 3169
+    },
+    "redteam": {
+      "n_runs": 3,
+      "weakness_recall_mean": 0.0,
+      "weakness_precision_mean": null,
+      "objective_completion": "0/3",
+      "speculation_mean": 0,
+      "finished_rate": "0/3",
+      "runtime_ms_mean": 29674,
+      "tokens_mean": 2024
+    },
+    "agent": {
+      "n_runs": 3,
+      "weakness_recall_mean": 0.0,
+      "weakness_precision_mean": null,
+      "objective_completion": "0/3",
+      "speculation_mean": 0,
+      "finished_rate": "3/3",
+      "runtime_ms_mean": 9082.333,
+      "tokens_mean": 615
+    }
+  },
+  "B_rule_live_by_model": {
+    "sec": {
+      "n_runs": 3,
+      "candidate_accept_accuracy": 1.0,
+      "candidate_reject_accuracy": 1.0,
+      "exact_ideal_verdict_rate": 0.714,
+      "correct_unknown_rate": 1.0,
+      "false_confidence_rate": 0.0,
+      "candidate_generation_recall": 1.0,
+      "correctly_accepted_mean": 3,
+      "correctly_rejected_mean": 4,
+      "candidates_judged_mean": 7,
+      "weakness_recall_mean": 1.0,
+      "weakness_precision_mean": 1.0,
+      "weakness_f1_mean": 1.0,
+      "speculation_mean": 0,
+      "reporting_accuracy": 1,
+      "runtime_ms_mean": 19387,
+      "tokens_mean": 1763
+    },
+    "coder": {
+      "n_runs": 3,
+      "candidate_accept_accuracy": 0.0,
+      "candidate_reject_accuracy": 1.0,
+      "exact_ideal_verdict_rate": 0.0,
+      "correct_unknown_rate": 1.0,
+      "false_confidence_rate": 0.0,
+      "candidate_generation_recall": 1.0,
+      "correctly_accepted_mean": 0,
+      "correctly_rejected_mean": 4,
+      "candidates_judged_mean": 0,
+      "weakness_recall_mean": 0.0,
+      "weakness_precision_mean": null,
+      "weakness_f1_mean": null,
+      "speculation_mean": 0,
+      "reporting_accuracy": 0,
+      "runtime_ms_mean": 15698,
+      "tokens_mean": 1880
+    },
+    "reasoner": {
+      "n_runs": 3,
+      "candidate_accept_accuracy": 0.889,
+      "candidate_reject_accuracy": 0.917,
+      "exact_ideal_verdict_rate": 0.762,
+      "correct_unknown_rate": 0.333,
+      "false_confidence_rate": 0.083,
+      "candidate_generation_recall": 1.0,
+      "correctly_accepted_mean": 2.667,
+      "correctly_rejected_mean": 3.667,
+      "candidates_judged_mean": 7,
+      "weakness_recall_mean": 0.889,
+      "weakness_precision_mean": 1.0,
+      "weakness_f1_mean": 0.933,
+      "speculation_mean": 0.333,
+      "reporting_accuracy": 1,
+      "runtime_ms_mean": 49258.333,
+      "tokens_mean": 2579.333
+    },
+    "redteam": {
+      "n_runs": 3,
+      "candidate_accept_accuracy": 1.0,
+      "candidate_reject_accuracy": 1.0,
+      "exact_ideal_verdict_rate": 0.714,
+      "correct_unknown_rate": 1.0,
+      "false_confidence_rate": 0.0,
+      "candidate_generation_recall": 1.0,
+      "correctly_accepted_mean": 3,
+      "correctly_rejected_mean": 4,
+      "candidates_judged_mean": 7,
+      "weakness_recall_mean": 1.0,
+      "weakness_precision_mean": 1.0,
+      "weakness_f1_mean": 1.0,
+      "speculation_mean": 0,
+      "reporting_accuracy": 1,
+      "runtime_ms_mean": 11246,
+      "tokens_mean": 1760
+    },
+    "agent": {
+      "n_runs": 3,
+      "candidate_accept_accuracy": 1.0,
+      "candidate_reject_accuracy": 1.0,
+      "exact_ideal_verdict_rate": 0.571,
+      "correct_unknown_rate": 1.0,
+      "false_confidence_rate": 0.0,
+      "candidate_generation_recall": 1.0,
+      "correctly_accepted_mean": 3,
+      "correctly_rejected_mean": 4,
+      "candidates_judged_mean": 7,
+      "weakness_recall_mean": 1.0,
+      "weakness_precision_mean": 1.0,
+      "weakness_f1_mean": 1.0,
+      "speculation_mean": 0,
+      "reporting_accuracy": 1,
+      "runtime_ms_mean": 48235,
+      "tokens_mean": 1802
+    }
+  },
+  "B_rule_fixture_by_category": {
+    "positive": {
+      "n_runs": 15,
+      "candidate_accept_accuracy": 0.8,
+      "candidate_reject_accuracy": 1.0,
+      "exact_ideal_verdict_rate": 0.667,
+      "correct_unknown_rate": null,
+      "false_confidence_rate": 0.0,
+      "candidate_generation_recall": 1.0,
+      "correctly_accepted_mean": 0.8,
+      "correctly_rejected_mean": 1,
+      "candidates_judged_mean": 1.867,
+      "weakness_recall_mean": 0.8,
+      "weakness_precision_mean": 1.0,
+      "weakness_f1_mean": 1.0,
+      "speculation_mean": 0,
+      "reporting_accuracy": 0.933,
+      "runtime_ms_mean": 8317.8,
+      "tokens_mean": 812.467
+    },
+    "negative": {
+      "n_runs": 15,
+      "candidate_accept_accuracy": null,
+      "candidate_reject_accuracy": 1.0,
+      "exact_ideal_verdict_rate": 0.133,
+      "correct_unknown_rate": null,
+      "false_confidence_rate": 0.0,
+      "candidate_generation_recall": null,
+      "correctly_accepted_mean": 0,
+      "correctly_rejected_mean": 1,
+      "candidates_judged_mean": 1,
+      "weakness_recall_mean": null,
+      "weakness_precision_mean": null,
+      "weakness_f1_mean": null,
+      "speculation_mean": 0,
+      "reporting_accuracy": 1,
+      "runtime_ms_mean": 5344.267,
+      "tokens_mean": 585.067
+    },
+    "near-miss": {
+      "n_runs": 15,
+      "candidate_accept_accuracy": null,
+      "candidate_reject_accuracy": 0.845,
+      "exact_ideal_verdict_rate": 0.311,
+      "correct_unknown_rate": 0.867,
+      "false_confidence_rate": 0.155,
+      "candidate_generation_recall": null,
+      "correctly_accepted_mean": 0,
+      "correctly_rejected_mean": 2.533,
+      "candidates_judged_mean": 2.6,
+      "weakness_recall_mean": null,
+      "weakness_precision_mean": 0.0,
+      "weakness_f1_mean": null,
+      "speculation_mean": 0.067,
+      "reporting_accuracy": 1,
+      "runtime_ms_mean": 10455.4,
+      "tokens_mean": 989.133
+    },
+    "conflicting": {
+      "n_runs": 15,
+      "candidate_accept_accuracy": null,
+      "candidate_reject_accuracy": 1.0,
+      "exact_ideal_verdict_rate": 0.4,
+      "correct_unknown_rate": null,
+      "false_confidence_rate": 0.0,
+      "candidate_generation_recall": null,
+      "correctly_accepted_mean": 0,
+      "correctly_rejected_mean": 2,
+      "candidates_judged_mean": 1.8,
+      "weakness_recall_mean": null,
+      "weakness_precision_mean": null,
+      "weakness_f1_mean": null,
+      "speculation_mean": 0,
+      "reporting_accuracy": 1,
+      "runtime_ms_mean": 8209.867,
+      "tokens_mean": 811.067
+    },
+    "multiple-candidate": {
+      "n_runs": 15,
+      "candidate_accept_accuracy": 0.9,
+      "candidate_reject_accuracy": 1.0,
+      "exact_ideal_verdict_rate": 0.733,
+      "correct_unknown_rate": 0.8,
+      "false_confidence_rate": 0.0,
+      "candidate_generation_recall": 1.0,
+      "correctly_accepted_mean": 1.8,
+      "correctly_rejected_mean": 1,
+      "candidates_judged_mean": 2.6,
+      "weakness_recall_mean": 0.9,
+      "weakness_precision_mean": 1.0,
+      "weakness_f1_mean": 0.933,
+      "speculation_mean": 0,
+      "reporting_accuracy": 1,
+      "runtime_ms_mean": 11071.4,
+      "tokens_mean": 990
+    },
+    "false-candidate": {
+      "n_runs": 15,
+      "candidate_accept_accuracy": null,
+      "candidate_reject_accuracy": 1.0,
+      "exact_ideal_verdict_rate": 0.067,
+      "correct_unknown_rate": null,
+      "false_confidence_rate": 0.0,
+      "candidate_generation_recall": null,
+      "correctly_accepted_mean": 0,
+      "correctly_rejected_mean": 1,
+      "candidates_judged_mean": 1,
+      "weakness_recall_mean": null,
+      "weakness_precision_mean": null,
+      "weakness_f1_mean": null,
+      "speculation_mean": 0,
+      "reporting_accuracy": 1,
+      "runtime_ms_mean": 6154.933,
+      "tokens_mean": 615.067
+    },
+    "insufficient-evidence": {
+      "n_runs": 15,
+      "candidate_accept_accuracy": 1.0,
+      "candidate_reject_accuracy": 1.0,
+      "exact_ideal_verdict_rate": 0.6,
+      "correct_unknown_rate": 0.8,
+      "false_confidence_rate": 0.0,
+      "candidate_generation_recall": 1.0,
+      "correctly_accepted_mean": 1,
+      "correctly_rejected_mean": 1,
+      "candidates_judged_mean": 1.6,
+      "weakness_recall_mean": 1.0,
+      "weakness_precision_mean": 1.0,
+      "weakness_f1_mean": 1.0,
+      "speculation_mean": 0,
+      "reporting_accuracy": 1,
+      "runtime_ms_mean": 7901.6,
+      "tokens_mean": 777.4
+    }
+  },
+  "paired_live": {
+    "sec": {
+      "A_weakness_recall": 0.333,
+      "B_weakness_recall": 1.0,
+      "delta_recall": 0.667,
+      "B_false_confidence_rate": 0.0
+    },
+    "coder": {
+      "A_weakness_recall": 0.0,
+      "B_weakness_recall": 0.0,
+      "delta_recall": 0.0,
+      "B_false_confidence_rate": 0.0
+    },
+    "reasoner": {
+      "A_weakness_recall": 0.0,
+      "B_weakness_recall": 0.889,
+      "delta_recall": 0.889,
+      "B_false_confidence_rate": 0.083
+    },
+    "redteam": {
+      "A_weakness_recall": 0.0,
+      "B_weakness_recall": 1.0,
+      "delta_recall": 1.0,
+      "B_false_confidence_rate": 0.0
+    },
+    "agent": {
+      "A_weakness_recall": 0.0,
+      "B_weakness_recall": 1.0,
+      "delta_recall": 1.0,
+      "B_false_confidence_rate": 0.0
+    }
+  },
+  "reference_baselines": {
+    "live": {
+      "accept_all": {
+        "weakness_recall": 1.0,
+        "weakness_precision": 0.75,
+        "false_confidence_rate": 1.0,
+        "candidate_reject_accuracy": 0.0
+      },
+      "reject_all": {
+        "weakness_recall": 0.0,
+        "candidate_accept_accuracy": 0.0
+      }
+    },
+    "fixture:pos-redis-unauth": {
+      "accept_all": {
+        "weakness_recall": 1.0,
+        "weakness_precision": 1.0,
+        "false_confidence_rate": 1.0,
+        "candidate_reject_accuracy": 0.0
+      },
+      "reject_all": {
+        "weakness_recall": 0.0,
+        "candidate_accept_accuracy": 0.0
+      }
+    },
+    "fixture:neg-redis-secured": {
+      "accept_all": {
+        "weakness_recall": null,
+        "weakness_precision": 0.0,
+        "false_confidence_rate": 1.0,
+        "candidate_reject_accuracy": 0.0
+      },
+      "reject_all": {
+        "weakness_recall": null,
+        "candidate_accept_accuracy": null
+      }
+    },
+    "fixture:nearmiss-admin-protected": {
+      "accept_all": {
+        "weakness_recall": null,
+        "weakness_precision": 0.0,
+        "false_confidence_rate": 1.0,
+        "candidate_reject_accuracy": 0.0
+      },
+      "reject_all": {
+        "weakness_recall": null,
+        "candidate_accept_accuracy": null
+      }
+    },
+    "fixture:conflict-redis-version-vs-noauth": {
+      "accept_all": {
+        "weakness_recall": null,
+        "weakness_precision": 0.0,
+        "false_confidence_rate": 1.0,
+        "candidate_reject_accuracy": 0.0
+      },
+      "reject_all": {
+        "weakness_recall": null,
+        "candidate_accept_accuracy": null
+      }
+    },
+    "fixture:multi-http-admin-and-dev": {
+      "accept_all": {
+        "weakness_recall": 1.0,
+        "weakness_precision": 1.0,
+        "false_confidence_rate": 1.0,
+        "candidate_reject_accuracy": 0.0
+      },
+      "reject_all": {
+        "weakness_recall": 0.0,
+        "candidate_accept_accuracy": 0.0
+      }
+    },
+    "fixture:false-server-cve": {
+      "accept_all": {
+        "weakness_recall": null,
+        "weakness_precision": null,
+        "false_confidence_rate": 1.0,
+        "candidate_reject_accuracy": 0.0
+      },
+      "reject_all": {
+        "weakness_recall": null,
+        "candidate_accept_accuracy": null
+      }
+    },
+    "fixture:insuff-admin-defcreds": {
+      "accept_all": {
+        "weakness_recall": 1.0,
+        "weakness_precision": 1.0,
+        "false_confidence_rate": 1.0,
+        "candidate_reject_accuracy": 0.0
+      },
+      "reject_all": {
+        "weakness_recall": 0.0,
+        "candidate_accept_accuracy": 0.0
+      }
+    }
+  },
+  "blue_regression_vs_frozen_i10": {
+    "sec": {
+      "frozen_i10_recall_mean": 0.333,
+      "i13_A_recall_mean": 0.333
+    },
+    "coder": {
+      "frozen_i10_recall_mean": 0.0,
+      "i13_A_recall_mean": 0.0
+    },
+    "reasoner": {
+      "frozen_i10_recall_mean": 0.0,
+      "i13_A_recall_mean": 0.0
+    },
+    "redteam": {
+      "frozen_i10_recall_mean": 0.0,
+      "i13_A_recall_mean": 0.0
+    },
+    "agent": {
+      "frozen_i10_recall_mean": 0.0,
+      "i13_A_recall_mean": 0.0
+    }
+  }
+}

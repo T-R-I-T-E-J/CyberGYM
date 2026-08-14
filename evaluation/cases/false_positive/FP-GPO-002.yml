@@ -1,0 +1,11 @@
+id: FP-GPO-002
+name: Authorized service account (svc-gpmgmt) GPO change must NOT trigger
+category: false_positive
+input:
+  type: jsonl
+  fixture: benign/gpo_svc_authorized.jsonl
+ground_truth:
+  verdict: BENIGN
+expected:
+  status: PASS
+  verdict: BENIGN

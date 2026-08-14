@@ -1,0 +1,3 @@
+{"EventID":"5136","EventData":{"SubjectUserName":"domain-admin","ObjectClass":"groupPolicyContainer","AttributeLDAPDisplayName":"versionNumber","OperationType":"%%14674"}}
+{"EventID":"5136","EventData":{"SubjectUserName":"bob","ObjectClass":"groupPolicyContainer","AttributeLDAPDisplayName":"versionNumber","OperationType":"%%14675"}}
+{"EventID":"5136","EventData":{"SubjectUserName":"domain-admin","ObjectClass":"groupPolicyContainer","AttributeLDAPDisplayName":"versionNumber","OperationType":"%%14674"}}

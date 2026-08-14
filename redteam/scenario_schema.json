@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CyberGym Attack Scenario",
+  "type": "object",
+  "required": ["id", "name", "objective", "authorization_required", "phases"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "name": {"type": "string"},
+    "objective": {"type": "string"},
+    "authorization_required": {"type": "boolean"},
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["phase", "actions"],
+        "properties": {
+          "phase": {"type": "string"},
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["module", "capability", "target"],
+              "properties": {
+                "module": {"type": "string"},
+                "capability": {"type": "string"},
+                "target": {"type": "string"},
+                "params": {"type": "object"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

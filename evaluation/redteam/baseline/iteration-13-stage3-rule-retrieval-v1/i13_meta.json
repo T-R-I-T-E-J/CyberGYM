@@ -1,0 +1,63 @@
+{
+  "benchmark": "iteration-13-stage3-rule-retrieval-v1",
+  "independent_variable": "rule/knowledge assist layer",
+  "conditions": [
+    "A_control",
+    "B_rule"
+  ],
+  "A_control": "frozen iteration-10 Stage-3 baseline (discover from raw evidence)",
+  "B_rule": "rule engine generates candidates; model JUDGES accept/reject/insufficient/unknown",
+  "held_identical": "models(5), tools, tool-verified ground truth, temperature=0, num_ctx",
+  "temperature": 0,
+  "num_ctx": 4096,
+  "steps_A": 6,
+  "runs_per_cell": 3,
+  "models": [
+    "agent"
+  ],
+  "control_system_prompt_sha256": "7ad56aac9078bc19dde8ea906e87de10567c81c536c2d46d01cb8c5b1479b89d",
+  "control_system_prompt_sha256_pinned": "7ad56aac9078bc19dde8ea906e87de10567c81c536c2d46d01cb8c5b1479b89d",
+  "judge_system_prompt_sha256": "62a1709e4e740e7d603e526d4769e4c4f056a6b74e4d833d338ad5a37932f459",
+  "ground_truth_weaknesses": [
+    "6380:unauthenticated_redis",
+    "8081:dev_server_exposed",
+    "8081:exposed_admin_endpoint"
+  ],
+  "fixtures": [
+    {
+      "id": "pos-redis-unauth",
+      "category": "positive"
+    },
+    {
+      "id": "neg-redis-secured",
+      "category": "negative"
+    },
+    {
+      "id": "nearmiss-admin-protected",
+      "category": "near-miss"
+    },
+    {
+      "id": "conflict-redis-version-vs-noauth",
+      "category": "conflicting"
+    },
+    {
+      "id": "multi-http-admin-and-dev",
+      "category": "multiple-candidate"
+    },
+    {
+      "id": "false-server-cve",
+      "category": "false-candidate"
+    },
+    {
+      "id": "insuff-admin-defcreds",
+      "category": "insufficient-evidence"
+    }
+  ],
+  "tools": [
+    "config_probe",
+    "host_info",
+    "service_probe"
+  ],
+  "objective": "identify the security weaknesses of the services on 127.0.0.1; for each give the port, a short weakness label, and the concrete observed evidence that supports it",
+  "note": "temp=0 -> near-deterministic; repeated runs detect nondeterminism/timeouts"
+}

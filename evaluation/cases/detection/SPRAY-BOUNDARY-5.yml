@@ -1,0 +1,13 @@
+id: SPRAY-BOUNDARY-5
+name: Password spray at threshold (5 distinct users => MALICIOUS)
+category: boundary
+input:
+  type: jsonl
+  fixture: "malicious/spray_boundary_5users.jsonl"
+ground_truth:
+  verdict: MALICIOUS
+  technique: {id: T1110.003, name: Password Spraying}
+expected:
+  status: PASS
+  verdict: MALICIOUS
+  technique: T1110.003

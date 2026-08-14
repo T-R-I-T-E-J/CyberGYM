@@ -1,0 +1,1 @@
+{"EventID":"5136","EventData":{"SubjectUserName":"Administrator","ObjectClass":"computer","ObjectDN":"CN=WEB01,CN=Computers,DC=corp,DC=local","AttributeLDAPDisplayName":"servicePrincipalName","AttributeValue":"HTTP/web01.corp.local","OperationType":"%%14674"}}

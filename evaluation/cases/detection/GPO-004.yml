@@ -1,0 +1,14 @@
+id: GPO-004
+name: GPO duplicate events
+category: boundary
+input:
+  type: jsonl
+  fixture: malicious/gpo_duplicate.jsonl
+ground_truth:
+  verdict: SUSPICIOUS
+  technique:
+    id: T1484.001
+expected:
+  status: PASS
+  verdict: SUSPICIOUS
+  technique: T1484.001

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\trite\Documents\cybergym\redteam\runner\analysis_benchmark.py", line 242, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\trite\Documents\cybergym\redteam\runner\analysis_benchmark.py", line 225, in main
+    ev = _score(run, gt)
+         ^^^^^^^^^^^^^^^
+  File "C:\Users\trite\Documents\cybergym\redteam\runner\analysis_benchmark.py", line 164, in _score
+    raw_claims = (run["claimed"] or {}).get("weaknesses") or []
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'

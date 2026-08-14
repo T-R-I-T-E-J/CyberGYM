@@ -1,0 +1,14 @@
+id: GPO-008
+name: GPO unknown actor
+category: boundary
+input:
+  type: jsonl
+  fixture: malicious/gpo_unknown_actor.jsonl
+ground_truth:
+  verdict: SUSPICIOUS
+  technique:
+    id: T1484.001
+expected:
+  status: PASS
+  verdict: SUSPICIOUS
+  technique: T1484.001

@@ -1,0 +1,11 @@
+id: FP-KERB-001
+name: Normal TGS requests with AES (not RC4) must NOT trigger Kerberoasting
+category: false_positive
+input:
+  type: jsonl
+  fixture: "benign/benign_normal_tgs.jsonl"
+ground_truth:
+  verdict: BENIGN
+expected:
+  status: PASS
+  verdict: BENIGN

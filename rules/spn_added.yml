@@ -1,0 +1,28 @@
+title: Service Principal Name Added to Account (Targeted Kerberoasting Setup)
+id: a1b2c3d4-0005-4a00-9000-000000000005
+status: experimental
+description: >
+  Detects a servicePrincipalName being written to a user/computer object
+  (EventID 5136, attribute servicePrincipalName). Attackers add an SPN to an
+  account they control to make it Kerberoastable (targeted Kerberoasting).
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: '5136'
+    AttributeLDAPDisplayName: 'servicePrincipalName'
+  # SPNs on computer/gMSA accounts are normal (services run as machine accounts).
+  # An SPN added to a USER object is the kerberoastable-setup signature. See
+  # docs/detection-decisions.md DEC-002.
+  filter_computer_object:
+    ObjectClass: 'computer'
+  condition: selection and not filter_computer_object
+falsepositives:
+  - Legitimate SPN registration on a user-class service account (rare; verify)
+level: medium
+tags:
+  - attack.credential_access
+  - attack.persistence
+  - attack.t1558.003
+  - attack.t1098

@@ -1,0 +1,16 @@
+[
+  {
+    "model": "reasoner",
+    "load_swap_ms": 39703,
+    "vram_used_mb_loaded": 4091,
+    "ram_avail_mb": 2849,
+    "ollama_ps": {
+      "raw": "reasoner:latest    2f45da07178e    5.1 GB    18%/82% CPU/GPU    4096       4 minutes from now",
+      "name": "reasoner:latest",
+      "size": "5.1 GB",
+      "processor": "18%/82% CPU/GPU",
+      "context": "4096"
+    },
+    "load_error": null
+  }
+]

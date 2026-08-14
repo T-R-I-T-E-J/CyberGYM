@@ -1,0 +1,17 @@
+[
+  {
+    "model": "agent",
+    "load_swap_ms": 29639,
+    "vram_used_mb_loaded": 4035,
+    "ram_avail_before_mb": 1780,
+    "ollama_ps": {
+      "raw": "agent:latest    53ec2b2e473d    6.2 GB    33%/67% CPU/GPU    4096       4 minutes from now",
+      "name": "agent:latest",
+      "size": "6.2 GB",
+      "processor": "33%/67% CPU/GPU",
+      "context": "4096"
+    },
+    "model_disk_gb": -1.0,
+    "load_error": null
+  }
+]

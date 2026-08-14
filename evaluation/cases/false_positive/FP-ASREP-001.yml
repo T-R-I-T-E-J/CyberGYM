@@ -1,0 +1,11 @@
+id: FP-ASREP-001
+name: Normal 4768 with pre-auth required must NOT trigger AS-REP
+category: false_positive
+input:
+  type: jsonl
+  fixture: benign/benign_asrep_normal.jsonl
+ground_truth:
+  verdict: BENIGN
+expected:
+  status: PASS
+  verdict: BENIGN

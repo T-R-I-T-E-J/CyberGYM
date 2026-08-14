@@ -1,0 +1,17 @@
+id: GPO-ACL-001
+name: Group Policy Object modification in ACL-abuse sample
+category: detection
+input:
+  type: evtx
+  fixture: "Credential Access/ACL_ForcePwd_SPNAdd_User_Computer_Accounts.evtx"
+ground_truth:
+  verdict: SUSPICIOUS
+  technique: {id: T1484.001, name: Group Policy Modification}
+  severity: MEDIUM
+expected:
+  status: PASS
+  verdict: SUSPICIOUS
+  technique: T1484.001
+  rule_match: Group Policy
+performance:
+  max_runtime_seconds: 30

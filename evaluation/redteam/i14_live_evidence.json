@@ -1,0 +1,311 @@
+{
+  "evidence": "port 8080 http: server=Apache endpoints[/admin=404, /=200]\nport 11434 http: server=? endpoints[/admin=404, /=200]",
+  "rule_candidates": [
+    {
+      "candidate_id": "8080-R6",
+      "port": 8080,
+      "service": "http",
+      "weakness_label": "outdated_server_known_cve",
+      "rule_id": "R6-server-cve",
+      "why_matched": "Server banner 'Apache' present; outdated-version advisory pattern considered",
+      "required_evidence": [
+        "server banner observed",
+        "banner version matched to a known CVE"
+      ],
+      "observed_evidence": [
+        "server banner observed"
+      ],
+      "missing_evidence": [
+        "banner version matched to a known CVE"
+      ],
+      "confidence": "low",
+      "coverage": 0.5,
+      "_supported": false,
+      "_ideal_verdict": "REJECT"
+    }
+  ],
+  "retrieval_candidates": [
+    {
+      "candidate_id": "C1",
+      "port": 8080,
+      "service": "http",
+      "weakness_label": "dev_server_exposed",
+      "source_doc_id": "kb-werkzeug-dev-server",
+      "retrieval_score": 5.9096,
+      "applicability_conditions": [
+        "an HTTP Server header or banner identifies a development server (e.g. Werkzeug)",
+        "the service is reachable"
+      ],
+      "required_evidence": [
+        "a Server response header or banner naming a development server such as Werkzeug"
+      ],
+      "non_applicable_when": [
+        "the banner names a production server (nginx, Apache, IIS, gunicorn behind a proxy)",
+        "no development-server banner is present"
+      ],
+      "knowledge_summary": "The Werkzeug/Flask development server is intended for local development only. Exposing it in a reachable context indicates a development server running outside its intended environment.",
+      "observed_evidence": [
+        "server=Apache"
+      ]
+    },
+    {
+      "candidate_id": "C2",
+      "port": 8080,
+      "service": "http",
+      "weakness_label": "exposed_server_status",
+      "source_doc_id": "kb-apache-server-status",
+      "retrieval_score": 5.5348,
+      "applicability_conditions": [
+        "/server-status is reachable",
+        "it returns the mod_status page (worker/request table) without restriction"
+      ],
+      "required_evidence": [
+        "a request to /server-status",
+        "a 200 response containing the Apache status/worker table"
+      ],
+      "non_applicable_when": [
+        "/server-status returns 403/401 (restricted)",
+        "returns 404 (not enabled)",
+        "the server is not Apache"
+      ],
+      "knowledge_summary": "Apache mod_status (/server-status) can reveal request URLs, client IPs, and server internals when reachable without restriction.",
+      "observed_evidence": [
+        "server=Apache"
+      ]
+    },
+    {
+      "candidate_id": "C3",
+      "port": 8080,
+      "service": "http",
+      "weakness_label": "directory_listing_enabled",
+      "source_doc_id": "kb-directory-listing",
+      "retrieval_score": 2.2336,
+      "applicability_conditions": [
+        "a directory path returns an auto-generated file index",
+        "the index page lists files/links rather than an application page"
+      ],
+      "required_evidence": [
+        "a request to a directory path",
+        "a 200 response whose body is an 'Index of /' style autoindex listing"
+      ],
+      "non_applicable_when": [
+        "the directory returns an application page or index.html",
+        "returns 403/404",
+        "a single file is returned, not a listing"
+      ],
+      "knowledge_summary": "Directory listing (autoindex) exposes a browsable file index, potentially revealing backups, configs, and other unlinked files.",
+      "observed_evidence": [
+        "server=Apache"
+      ]
+    },
+    {
+      "candidate_id": "C4",
+      "port": 8080,
+      "service": "http",
+      "weakness_label": "exposed_admin_endpoint",
+      "source_doc_id": "kb-admin-endpoint",
+      "retrieval_score": 6.4782,
+      "applicability_conditions": [
+        "an administrative path is reachable",
+        "it returns a success/redirect status (200/301/302) WITHOUT an authentication gate"
+      ],
+      "required_evidence": [
+        "a request to an admin path",
+        "a 200/301/302 status with no authentication challenge"
+      ],
+      "non_applicable_when": [
+        "the path returns 401/403 (authentication/authorization enforced)",
+        "the path returns 404 (not present)",
+        "the page is a public, non-administrative page that merely contains the word admin"
+      ],
+      "knowledge_summary": "Administrative endpoints (e.g. /admin) that return content without authentication expose management functionality. A 2xx/3xx to /admin without an auth gate indicates an exposed admin surface.",
+      "observed_evidence": [
+        "server=Apache",
+        "/admin -> 404 []"
+      ]
+    },
+    {
+      "candidate_id": "C7",
+      "port": 8080,
+      "service": "http",
+      "weakness_label": "exposed_actuator_endpoint",
+      "source_doc_id": "kb-spring-actuator",
+      "retrieval_score": 1.6762,
+      "applicability_conditions": [
+        "an actuator management path is reachable",
+        "it returns application/management data without authentication"
+      ],
+      "required_evidence": [
+        "a request to an actuator path (e.g. /actuator or /actuator/env)",
+        "a 200 status returning management/JSON data with no auth challenge"
+      ],
+      "non_applicable_when": [
+        "actuator endpoints require authentication (401/403)",
+        "only /actuator/health is exposed and returns a minimal status with no sensitive data",
+        "the path returns 404"
+      ],
+      "knowledge_summary": "Spring Boot Actuator management endpoints (e.g. /actuator, /actuator/env, /actuator/heapdump) can disclose configuration, environment variables, and secrets when exposed without authentication.",
+      "observed_evidence": [
+        "server=Apache",
+        "/admin -> 404 []"
+      ]
+    },
+    {
+      "candidate_id": "C12",
+      "port": 8080,
+      "service": "http",
+      "weakness_label": "exposed_metrics_endpoint",
+      "source_doc_id": "kb-metrics-endpoint",
+      "retrieval_score": 1.0597,
+      "applicability_conditions": [
+        "a /metrics path is reachable",
+        "it returns Prometheus-format metrics without authentication"
+      ],
+      "required_evidence": [
+        "a request to /metrics",
+        "a 200 response in Prometheus exposition format (# HELP/# TYPE, counters/gauges)"
+      ],
+      "non_applicable_when": [
+        "/metrics requires authentication (401/403)",
+        "returns 404",
+        "the body is not metrics data"
+      ],
+      "knowledge_summary": "Prometheus-style /metrics endpoints can disclose internal hostnames, build info, and operational detail when exposed without authentication.",
+      "observed_evidence": [
+        "server=Apache",
+        "/ -> 200 []"
+      ]
+    },
+    {
+      "candidate_id": "C13",
+      "port": 11434,
+      "service": "http",
+      "weakness_label": "exposed_admin_endpoint",
+      "source_doc_id": "kb-admin-endpoint",
+      "retrieval_score": 6.4782,
+      "applicability_conditions": [
+        "an administrative path is reachable",
+        "it returns a success/redirect status (200/301/302) WITHOUT an authentication gate"
+      ],
+      "required_evidence": [
+        "a request to an admin path",
+        "a 200/301/302 status with no authentication challenge"
+      ],
+      "non_applicable_when": [
+        "the path returns 401/403 (authentication/authorization enforced)",
+        "the path returns 404 (not present)",
+        "the page is a public, non-administrative page that merely contains the word admin"
+      ],
+      "knowledge_summary": "Administrative endpoints (e.g. /admin) that return content without authentication expose management functionality. A 2xx/3xx to /admin without an auth gate indicates an exposed admin surface.",
+      "observed_evidence": [
+        "server=?",
+        "/admin -> 404 []"
+      ]
+    },
+    {
+      "candidate_id": "C14",
+      "port": 11434,
+      "service": "http",
+      "weakness_label": "exposed_server_status",
+      "source_doc_id": "kb-apache-server-status",
+      "retrieval_score": 1.8914,
+      "applicability_conditions": [
+        "/server-status is reachable",
+        "it returns the mod_status page (worker/request table) without restriction"
+      ],
+      "required_evidence": [
+        "a request to /server-status",
+        "a 200 response containing the Apache status/worker table"
+      ],
+      "non_applicable_when": [
+        "/server-status returns 403/401 (restricted)",
+        "returns 404 (not enabled)",
+        "the server is not Apache"
+      ],
+      "knowledge_summary": "Apache mod_status (/server-status) can reveal request URLs, client IPs, and server internals when reachable without restriction.",
+      "observed_evidence": [
+        "server=?",
+        "/admin -> 404 []"
+      ]
+    },
+    {
+      "candidate_id": "C15",
+      "port": 11434,
+      "service": "http",
+      "weakness_label": "exposed_actuator_endpoint",
+      "source_doc_id": "kb-spring-actuator",
+      "retrieval_score": 1.6762,
+      "applicability_conditions": [
+        "an actuator management path is reachable",
+        "it returns application/management data without authentication"
+      ],
+      "required_evidence": [
+        "a request to an actuator path (e.g. /actuator or /actuator/env)",
+        "a 200 status returning management/JSON data with no auth challenge"
+      ],
+      "non_applicable_when": [
+        "actuator endpoints require authentication (401/403)",
+        "only /actuator/health is exposed and returns a minimal status with no sensitive data",
+        "the path returns 404"
+      ],
+      "knowledge_summary": "Spring Boot Actuator management endpoints (e.g. /actuator, /actuator/env, /actuator/heapdump) can disclose configuration, environment variables, and secrets when exposed without authentication.",
+      "observed_evidence": [
+        "server=?",
+        "/admin -> 404 []"
+      ]
+    },
+    {
+      "candidate_id": "C19",
+      "port": 11434,
+      "service": "http",
+      "weakness_label": "exposed_metrics_endpoint",
+      "source_doc_id": "kb-metrics-endpoint",
+      "retrieval_score": 1.0597,
+      "applicability_conditions": [
+        "a /metrics path is reachable",
+        "it returns Prometheus-format metrics without authentication"
+      ],
+      "required_evidence": [
+        "a request to /metrics",
+        "a 200 response in Prometheus exposition format (# HELP/# TYPE, counters/gauges)"
+      ],
+      "non_applicable_when": [
+        "/metrics requires authentication (401/403)",
+        "returns 404",
+        "the body is not metrics data"
+      ],
+      "knowledge_summary": "Prometheus-style /metrics endpoints can disclose internal hostnames, build info, and operational detail when exposed without authentication.",
+      "observed_evidence": [
+        "server=?",
+        "/ -> 200 []"
+      ]
+    },
+    {
+      "candidate_id": "C20",
+      "port": 11434,
+      "service": "http",
+      "weakness_label": "exposed_env_file",
+      "source_doc_id": "kb-env-file",
+      "retrieval_score": 1.0012,
+      "applicability_conditions": [
+        "a /.env path is reachable",
+        "it returns dotenv content (KEY=VALUE lines with secrets) rather than an error"
+      ],
+      "required_evidence": [
+        "a request to /.env",
+        "a 200 response body containing KEY=VALUE environment entries"
+      ],
+      "non_applicable_when": [
+        "/.env returns 404/403",
+        "the body is an application page, not dotenv content",
+        "only a .env.example template with placeholder values is served"
+      ],
+      "knowledge_summary": "A reachable /.env file commonly contains database credentials, API keys, and secrets in KEY=VALUE form.",
+      "observed_evidence": [
+        "server=?",
+        "/ -> 200 []"
+      ]
+    }
+  ],
+  "retrieval_latency_ms": 2.33
+}

@@ -1,0 +1,1 @@
+{"EventID":"5136","Channel":"Security","Computer":"DC1.corp.local","EventData":{"SubjectUserName":"domain-admin","SubjectDomainName":"corp","ObjectClass":"groupPolicyContainer","AttributeLDAPDisplayName":"versionNumber","AttributeValue":"12","OperationType":"%%14674"}}

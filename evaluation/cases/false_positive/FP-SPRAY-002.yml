@@ -1,0 +1,11 @@
+id: FP-SPRAY-002
+name: One user failing repeatedly (1 distinct user) must NOT trigger spray
+category: false_positive
+input:
+  type: jsonl
+  fixture: "benign/benign_single_user_repeated_failures.jsonl"
+ground_truth:
+  verdict: BENIGN
+expected:
+  status: PASS
+  verdict: BENIGN

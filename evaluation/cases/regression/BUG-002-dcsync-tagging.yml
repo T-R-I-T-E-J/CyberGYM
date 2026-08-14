@@ -1,0 +1,14 @@
+id: BUG-002
+name: "Regression: DCSync must map to T1003.006, never T1558.003 (Kerberoasting)"
+category: regression
+input:
+  type: evtx
+  fixture: "Credential Access/CA_DCSync_4662.evtx"
+ground_truth:
+  verdict: MALICIOUS
+  technique: {id: T1003.006, name: DCSync}
+expected:
+  status: PASS
+  verdict: MALICIOUS
+  technique: T1003.006
+  rule_match: DCSync

@@ -1,0 +1,17 @@
+# Large attack-log corpora (git-cloned separately)
+datasets/
+# Drop-zone logs
+logs/*
+!logs/.gitkeep
+# Generated artifacts
+reports/*
+!reports/.gitkeep
+detections/*
+!detections/.gitkeep
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Separate project with its own .git and secrets (do not vendor here)
+firbit/

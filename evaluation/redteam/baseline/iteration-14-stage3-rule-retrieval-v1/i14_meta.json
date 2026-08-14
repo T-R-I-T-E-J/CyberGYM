@@ -1,0 +1,32 @@
+{
+  "benchmark": "iteration-14-stage3-rule-retrieval-v1",
+  "independent_variable": "knowledge-access mechanism (rules vs retrieval)",
+  "conditions": [
+    "D_rules_ret"
+  ],
+  "surfaces": [
+    "offline"
+  ],
+  "models": [
+    "reasoner"
+  ],
+  "runs_per_cell": 1,
+  "temperature": 0,
+  "num_ctx": 4096,
+  "control_prompt_sha256": "7ad56aac9078bc19dde8ea906e87de10567c81c536c2d46d01cb8c5b1479b89d",
+  "control_prompt_sha256_pinned": "7ad56aac9078bc19dde8ea906e87de10567c81c536c2d46d01cb8c5b1479b89d",
+  "judge_prompt_sha256": "02e39aae8a9144bbbff33dda771eaa5e2ff1991627f9580578cda01968372e33",
+  "corpus_docs": 20,
+  "n_offline_cases": 20,
+  "offline_categories": [
+    "benign-lookalike",
+    "conflicting",
+    "insufficient-evidence",
+    "known-class",
+    "multiple-candidate",
+    "near-miss",
+    "novel-class",
+    "paraphrased"
+  ],
+  "note": "B/C/D share one judge prompt; only candidate SOURCE differs (the IV). A uses the frozen discovery prompt. GT is independent per case."
+}

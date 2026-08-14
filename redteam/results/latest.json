@@ -1,0 +1,319 @@
+{
+  "scenario_id": "SCN-LOCAL-RECON-001",
+  "name": "Local host reconnaissance (loopback only)",
+  "actions_total": 3,
+  "executed": 3,
+  "blocked": 0,
+  "verified": 3,
+  "errors": 0,
+  "results": [
+    {
+      "run_id": "2abe6a30fc8241e888c0282ca8d3d8a3",
+      "test_id": null,
+      "timestamp": "2026-08-08T12:19:42Z",
+      "component": "redteam.recon",
+      "component_version": "0.5.0",
+      "status": "PASS",
+      "input": {
+        "type": "target",
+        "source": "127.0.0.1"
+      },
+      "result": {
+        "capability": "host_info",
+        "target": "127.0.0.1",
+        "hostname": "Flash",
+        "platform": "Windows",
+        "release": "11",
+        "python": "3.12.10"
+      },
+      "evidence": [
+        {
+          "observation": "host_info",
+          "hostname": "Flash"
+        },
+        {
+          "observation": "host_confirmed"
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "metrics": {
+        "runtime_ms": 190,
+        "verified": true
+      },
+      "artifacts": [],
+      "target": {
+        "value": "127.0.0.1",
+        "capability": "host_info"
+      },
+      "lifecycle": {
+        "final_state": "CLEANED_UP",
+        "reached": [
+          "PROPOSED",
+          "AUTHORIZED",
+          "EXECUTED",
+          "OBSERVED",
+          "VERIFIED",
+          "RECORDED",
+          "CLEANED_UP"
+        ],
+        "history": [
+          {
+            "state": "PROPOSED",
+            "note": "created",
+            "at": "2026-08-08T12:19:42Z"
+          },
+          {
+            "state": "AUTHORIZED",
+            "note": "authorized by scope",
+            "at": "2026-08-08T12:19:42Z"
+          },
+          {
+            "state": "EXECUTED",
+            "note": "module executed",
+            "at": "2026-08-08T12:19:42Z"
+          },
+          {
+            "state": "OBSERVED",
+            "note": "observations collected",
+            "at": "2026-08-08T12:19:42Z"
+          },
+          {
+            "state": "VERIFIED",
+            "note": "verified",
+            "at": "2026-08-08T12:19:42Z"
+          },
+          {
+            "state": "RECORDED",
+            "note": "result recorded",
+            "at": "2026-08-08T12:19:42Z"
+          },
+          {
+            "state": "CLEANED_UP",
+            "note": "cleaned up",
+            "at": "2026-08-08T12:19:42Z"
+          }
+        ]
+      },
+      "cleanup": {
+        "required": false,
+        "completed": true,
+        "notes": "no side effects"
+      }
+    },
+    {
+      "run_id": "240407fab44546aa9242b20841f265db",
+      "test_id": null,
+      "timestamp": "2026-08-08T12:19:43Z",
+      "component": "redteam.recon",
+      "component_version": "0.5.0",
+      "status": "PASS",
+      "input": {
+        "type": "target",
+        "source": "127.0.0.1"
+      },
+      "result": {
+        "capability": "domain_enum",
+        "domain_joined": false,
+        "domain": "WORKGROUP",
+        "note": "No authorized AD lab present; only local membership reported."
+      },
+      "evidence": [
+        {
+          "observation": "domain_state_reported"
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "metrics": {
+        "runtime_ms": 974,
+        "verified": true
+      },
+      "artifacts": [],
+      "target": {
+        "value": "127.0.0.1",
+        "capability": "domain_enum"
+      },
+      "lifecycle": {
+        "final_state": "CLEANED_UP",
+        "reached": [
+          "PROPOSED",
+          "AUTHORIZED",
+          "EXECUTED",
+          "OBSERVED",
+          "VERIFIED",
+          "RECORDED",
+          "CLEANED_UP"
+        ],
+        "history": [
+          {
+            "state": "PROPOSED",
+            "note": "created",
+            "at": "2026-08-08T12:19:42Z"
+          },
+          {
+            "state": "AUTHORIZED",
+            "note": "authorized by scope",
+            "at": "2026-08-08T12:19:42Z"
+          },
+          {
+            "state": "EXECUTED",
+            "note": "module executed",
+            "at": "2026-08-08T12:19:43Z"
+          },
+          {
+            "state": "OBSERVED",
+            "note": "observations collected",
+            "at": "2026-08-08T12:19:43Z"
+          },
+          {
+            "state": "VERIFIED",
+            "note": "verified",
+            "at": "2026-08-08T12:19:43Z"
+          },
+          {
+            "state": "RECORDED",
+            "note": "result recorded",
+            "at": "2026-08-08T12:19:43Z"
+          },
+          {
+            "state": "CLEANED_UP",
+            "note": "cleaned up",
+            "at": "2026-08-08T12:19:43Z"
+          }
+        ]
+      },
+      "cleanup": {
+        "required": false,
+        "completed": true,
+        "notes": "no side effects"
+      }
+    },
+    {
+      "run_id": "45f914740c6641a4bf36d0b8be13458d",
+      "test_id": null,
+      "timestamp": "2026-08-08T12:19:45Z",
+      "component": "redteam.recon",
+      "component_version": "0.5.0",
+      "status": "PASS",
+      "input": {
+        "type": "target",
+        "source": "127.0.0.1"
+      },
+      "result": {
+        "capability": "tcp_scan",
+        "target": "127.0.0.1",
+        "open_ports": [
+          135,
+          445,
+          8080,
+          11434
+        ],
+        "scanned": 10
+      },
+      "evidence": [
+        {
+          "observation": "open_port",
+          "target": "127.0.0.1",
+          "port": 135
+        },
+        {
+          "observation": "open_port",
+          "target": "127.0.0.1",
+          "port": 445
+        },
+        {
+          "observation": "open_port",
+          "target": "127.0.0.1",
+          "port": 8080
+        },
+        {
+          "observation": "open_port",
+          "target": "127.0.0.1",
+          "port": 11434
+        },
+        {
+          "observation": "verified_open_port",
+          "port": 135
+        },
+        {
+          "observation": "verified_open_port",
+          "port": 445
+        },
+        {
+          "observation": "verified_open_port",
+          "port": 8080
+        },
+        {
+          "observation": "verified_open_port",
+          "port": 11434
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "metrics": {
+        "runtime_ms": 2485,
+        "verified": true
+      },
+      "artifacts": [],
+      "target": {
+        "value": "127.0.0.1",
+        "capability": "tcp_scan"
+      },
+      "lifecycle": {
+        "final_state": "CLEANED_UP",
+        "reached": [
+          "PROPOSED",
+          "AUTHORIZED",
+          "EXECUTED",
+          "OBSERVED",
+          "VERIFIED",
+          "RECORDED",
+          "CLEANED_UP"
+        ],
+        "history": [
+          {
+            "state": "PROPOSED",
+            "note": "created",
+            "at": "2026-08-08T12:19:42Z"
+          },
+          {
+            "state": "AUTHORIZED",
+            "note": "authorized by scope",
+            "at": "2026-08-08T12:19:43Z"
+          },
+          {
+            "state": "EXECUTED",
+            "note": "module executed",
+            "at": "2026-08-08T12:19:45Z"
+          },
+          {
+            "state": "OBSERVED",
+            "note": "observations collected",
+            "at": "2026-08-08T12:19:45Z"
+          },
+          {
+            "state": "VERIFIED",
+            "note": "verified",
+            "at": "2026-08-08T12:19:45Z"
+          },
+          {
+            "state": "RECORDED",
+            "note": "result recorded",
+            "at": "2026-08-08T12:19:45Z"
+          },
+          {
+            "state": "CLEANED_UP",
+            "note": "cleaned up",
+            "at": "2026-08-08T12:19:45Z"
+          }
+        ]
+      },
+      "cleanup": {
+        "required": false,
+        "completed": true,
+        "notes": "no side effects"
+      }
+    }
+  ]
+}

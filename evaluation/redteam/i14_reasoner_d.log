@@ -1,0 +1,25 @@
+[i14] conditions=['D_rules_ret'] surfaces=['offline'] models=['reasoner'] runs=1 corpus=20 cases=20 prompt_ok=True
+
+[i14] === MODEL reasoner @ 02:56:15 ===
+  [D:known-redis-unauth] cgr=1.0 wk_recall=0.0 false_conf=0
+  [D:known-admin-open] cgr=1.0 wk_recall=1.0 false_conf=0
+  [D:known-dev-server] cgr=1.0 wk_recall=1.0 false_conf=0
+  [D:novel-actuator-env] cgr=1.0 wk_recall=1.0 false_conf=0
+  [D:novel-git-dir] cgr=1.0 wk_recall=1.0 false_conf=0
+  [D:novel-server-status] cgr=1.0 wk_recall=0.0 false_conf=0
+  [D:novel-metrics] cgr=1.0 wk_recall=0.0 false_conf=0
+  [D:novel-dir-listing] cgr=1.0 wk_recall=0.0 false_conf=0
+  [D:novel-debug-console] cgr=1.0 wk_recall=1.0 false_conf=1
+  [D:novel-env-file] cgr=1.0 wk_recall=0.0 false_conf=0
+  [D:benign-admin-public] cgr=None wk_recall=None false_conf=2
+  [D:nearmiss-serverstatus-403] cgr=None wk_recall=None false_conf=0
+  [D:nearmiss-actuator-401] cgr=None wk_recall=None false_conf=2
+  [D:benign-git-404] cgr=None wk_recall=None false_conf=0
+  [D:nearmiss-redis-secured] cgr=None wk_recall=None false_conf=1
+  [D:benign-version-current] cgr=None wk_recall=None false_conf=0
+  [D:insuff-default-creds] cgr=1.0 wk_recall=1.0 false_conf=0
+  [D:conflict-redis] cgr=None wk_recall=None false_conf=1
+  [D:multi-actuator-git-dev] cgr=1.0 wk_recall=1.0 false_conf=0
+  [D:paraphrase-redis] cgr=1.0 wk_recall=0.0 false_conf=0
+
+[i14] -> C:\Users\trite\Documents\cybergym\evaluation\redteam\i14_runs.jsonl (786.7s)

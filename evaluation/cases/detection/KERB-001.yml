@@ -1,0 +1,15 @@
+id: KERB-001
+name: 'Kerberoasting: RC4 TGS for user-SPNs (positive)'
+category: detection
+input:
+  type: jsonl
+  fixture: malicious/kerberoast_rc4.jsonl
+ground_truth:
+  verdict: SUSPICIOUS
+  technique:
+    id: T1558.003
+expected:
+  status: PASS
+  verdict: SUSPICIOUS
+  technique: T1558.003
+  rule_match: Kerberoast

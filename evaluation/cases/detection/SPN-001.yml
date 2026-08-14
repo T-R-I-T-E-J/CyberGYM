@@ -1,0 +1,15 @@
+id: SPN-001
+name: SPN added to a USER object (kerberoast setup, positive)
+category: detection
+input:
+  type: jsonl
+  fixture: malicious/spn_add.jsonl
+ground_truth:
+  verdict: SUSPICIOUS
+  technique:
+    id: T1558.003
+expected:
+  status: PASS
+  verdict: SUSPICIOUS
+  technique: T1558.003
+  rule_match: Service Principal

@@ -1,0 +1,23 @@
+title: Potential Kerberoasting (RC4 Service-Ticket Sweep)
+id: a1b2c3d4-0002-4a00-9000-000000000002
+status: experimental
+description: >
+  Detects Kerberoasting by VOLUME: many DISTINCT service names requested with RC4
+  encryption (EventID 4769, TicketEncryptionType 0x17). A single RC4 ticket is a
+  weak signal (legacy apps still negotiate RC4), so this rule aggregates and fires
+  only on >= 3 distinct RC4 service names — the roasting-sweep signature.
+  See docs/detection-decisions.md DEC-003.
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: '4769'
+    TicketEncryptionType: '0x17'
+  condition: selection | count(ServiceName) >= 3
+falsepositives:
+  - An environment with 3+ legitimate legacy services that all negotiate RC4
+level: medium
+tags:
+  - attack.credential_access
+  - attack.t1558.003

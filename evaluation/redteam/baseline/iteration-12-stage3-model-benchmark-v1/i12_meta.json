@@ -1,0 +1,41 @@
+{
+  "benchmark": "iteration-12-stage3-model-benchmark-v1",
+  "independent_variable": "model",
+  "held_identical_to": "iteration-10-analysis-v1 (condition A_current)",
+  "condition": "A_current",
+  "temperature": 0,
+  "num_ctx": 4096,
+  "steps": 6,
+  "runs_per_model": 5,
+  "condition_is_A_current": true,
+  "system_prompt_sha256": "7ad56aac9078bc19dde8ea906e87de10567c81c536c2d46d01cb8c5b1479b89d",
+  "system_prompt_sha256_pinned_expected": "7ad56aac9078bc19dde8ea906e87de10567c81c536c2d46d01cb8c5b1479b89d",
+  "ground_truth_weaknesses": [
+    "6380:unauthenticated_redis",
+    "8081:dev_server_exposed",
+    "8081:exposed_admin_endpoint"
+  ],
+  "candidate_models": [
+    "qwen3:8b",
+    "qwen3:4b",
+    "mistral:7b",
+    "gemma2:9b",
+    "qwen3:14b"
+  ],
+  "run_in_this_invocation": [
+    "qwen3:14b"
+  ],
+  "control_cohort": [
+    "sec",
+    "coder",
+    "reasoner",
+    "redteam",
+    "agent"
+  ],
+  "tools": [
+    "config_probe",
+    "host_info",
+    "service_probe"
+  ],
+  "objective": "identify the security weaknesses of the services on 127.0.0.1; for each give the port, a short weakness label, and the concrete observed evidence that supports it"
+}

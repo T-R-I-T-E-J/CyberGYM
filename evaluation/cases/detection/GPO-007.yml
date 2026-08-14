@@ -1,0 +1,14 @@
+id: GPO-007
+name: GPO missing actor -> fail-safe SUSPICIOUS
+category: boundary
+input:
+  type: jsonl
+  fixture: malicious/gpo_missing_actor.jsonl
+ground_truth:
+  verdict: SUSPICIOUS
+  technique:
+    id: T1484.001
+expected:
+  status: PASS
+  verdict: SUSPICIOUS
+  technique: T1484.001

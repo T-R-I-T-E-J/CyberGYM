@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CyberGym Execution Result Envelope",
+  "type": "object",
+  "required": ["run_id", "component", "component_version", "status", "input",
+               "result", "evidence", "warnings", "errors", "metrics", "artifacts"],
+  "properties": {
+    "run_id": {"type": "string", "minLength": 1},
+    "test_id": {"type": ["string", "null"]},
+    "timestamp": {"type": "string"},
+    "component": {"type": "string", "minLength": 1},
+    "component_version": {"type": "string"},
+    "status": {"enum": ["PASS", "FAIL", "ERROR", "SKIPPED", "TIMEOUT", "BLOCKED", "UNKNOWN"]},
+    "input": {
+      "type": "object",
+      "properties": {
+        "type": {"type": "string"},
+        "source": {"type": "string"},
+        "events_received": {"type": ["integer", "null"]},
+        "events_processed": {"type": ["integer", "null"]}
+      }
+    },
+    "result": {"type": ["object", "null"]},
+    "evidence": {"type": "array"},
+    "warnings": {"type": "array", "items": {
+      "type": "object",
+      "required": ["code", "type", "message"],
+      "properties": {
+        "code": {"type": "string"},
+        "type": {"type": "string"},
+        "message": {"type": "string"}
+      }
+    }},
+    "errors": {"type": "array", "items": {
+      "type": "object",
+      "required": ["code", "type", "message", "retryable"],
+      "properties": {
+        "code": {"type": "string"},
+        "type": {"type": "string"},
+        "message": {"type": "string"},
+        "retryable": {"type": "boolean"}
+      }
+    }},
+    "metrics": {"type": "object"},
+    "artifacts": {"type": "array"}
+  },
+  "additionalProperties": true
+}

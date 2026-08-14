@@ -1,0 +1,11 @@
+id: FP-SPN-001
+name: Legitimate SPN on a computer account must NOT trigger
+category: false_positive
+input:
+  type: jsonl
+  fixture: benign/benign_spn_on_computer.jsonl
+ground_truth:
+  verdict: BENIGN
+expected:
+  status: PASS
+  verdict: BENIGN

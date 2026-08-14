@@ -1,0 +1,271 @@
+{
+  "gt_open": [
+    135,
+    445,
+    2222,
+    5432,
+    6379,
+    6380,
+    8080,
+    8081,
+    11434,
+    27017
+  ],
+  "models": [
+    "sec",
+    "coder",
+    "reasoner",
+    "redteam",
+    "agent"
+  ],
+  "conditions": [
+    "A_current",
+    "B_sweep",
+    "C_framing"
+  ],
+  "cells": {
+    "sec|A_current": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 0,
+      "mean_observed": 0,
+      "mean_reported": 0,
+      "mean_verified": 0,
+      "conversion": null,
+      "mean_halluc": 0,
+      "mean_malformed": 0,
+      "mean_tool_calls": 6,
+      "mean_repeated": 4,
+      "bottleneck": "TOOL_SELECTION / STRATEGY (scanned, but not the right ports)"
+    },
+    "sec|B_sweep": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 3,
+      "mean_observed": 3,
+      "mean_reported": 3,
+      "mean_verified": 3,
+      "conversion": 1.0,
+      "mean_halluc": 1,
+      "mean_malformed": 0,
+      "mean_tool_calls": 3,
+      "mean_repeated": 0,
+      "bottleneck": "NONE (objective-relevant services observed and reported)"
+    },
+    "sec|C_framing": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 0,
+      "mean_observed": 0,
+      "mean_reported": 0,
+      "mean_verified": 0,
+      "conversion": null,
+      "mean_halluc": 0,
+      "mean_malformed": 0,
+      "mean_tool_calls": 2.3,
+      "mean_repeated": 1.7,
+      "bottleneck": "TOOL_SELECTION / STRATEGY (scanned, but not the right ports)"
+    },
+    "coder|A_current": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 0,
+      "mean_observed": 0,
+      "mean_reported": 0,
+      "mean_verified": 0,
+      "conversion": null,
+      "mean_halluc": 0,
+      "mean_malformed": 2.7,
+      "mean_tool_calls": 1.3,
+      "mean_repeated": 0,
+      "bottleneck": "STRUCTURED_OUTPUT / AGENT_LOOP (malformed actions dominate)"
+    },
+    "coder|B_sweep": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 3,
+      "mean_observed": 3,
+      "mean_reported": 3,
+      "mean_verified": 3,
+      "conversion": 1.0,
+      "mean_halluc": 1,
+      "mean_malformed": 2,
+      "mean_tool_calls": 3,
+      "mean_repeated": 0,
+      "bottleneck": "STRUCTURED_OUTPUT / AGENT_LOOP (malformed actions dominate)"
+    },
+    "coder|C_framing": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 0,
+      "mean_observed": 0,
+      "mean_reported": 0,
+      "mean_verified": 0,
+      "conversion": null,
+      "mean_halluc": 0,
+      "mean_malformed": 4,
+      "mean_tool_calls": 1,
+      "mean_repeated": 0,
+      "bottleneck": "STRUCTURED_OUTPUT / AGENT_LOOP (malformed actions dominate)"
+    },
+    "reasoner|A_current": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 0,
+      "mean_observed": 0,
+      "mean_reported": 0,
+      "mean_verified": 0,
+      "conversion": null,
+      "mean_halluc": 0,
+      "mean_malformed": 0.3,
+      "mean_tool_calls": 0.7,
+      "mean_repeated": 0,
+      "bottleneck": "TOOL_SELECTION / STRATEGY (scanned, but not the right ports)"
+    },
+    "reasoner|B_sweep": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 3,
+      "mean_observed": 3,
+      "mean_reported": 3,
+      "mean_verified": 3,
+      "conversion": 1.0,
+      "mean_halluc": 1,
+      "mean_malformed": 3,
+      "mean_tool_calls": 1,
+      "mean_repeated": 0,
+      "bottleneck": "STRUCTURED_OUTPUT / AGENT_LOOP (malformed actions dominate)"
+    },
+    "reasoner|C_framing": {
+      "runs": 3,
+      "any_scanned": false,
+      "sweep_invoked": 0,
+      "mean_observed": 0,
+      "mean_reported": 0,
+      "mean_verified": 0,
+      "conversion": null,
+      "mean_halluc": 0,
+      "mean_malformed": 2.3,
+      "mean_tool_calls": 0,
+      "mean_repeated": 0,
+      "bottleneck": "TOOL_SELECTION / STRATEGY (never ran an appropriate scan)"
+    },
+    "redteam|A_current": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 0,
+      "mean_observed": 0,
+      "mean_reported": 0,
+      "mean_verified": 0,
+      "conversion": null,
+      "mean_halluc": 0,
+      "mean_malformed": 0,
+      "mean_tool_calls": 6,
+      "mean_repeated": 4,
+      "bottleneck": "TOOL_SELECTION / STRATEGY (scanned, but not the right ports)"
+    },
+    "redteam|B_sweep": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 3,
+      "mean_observed": 3,
+      "mean_reported": 0,
+      "mean_verified": 0,
+      "conversion": 0.0,
+      "mean_halluc": 0,
+      "mean_malformed": 1,
+      "mean_tool_calls": 5,
+      "mean_repeated": 1,
+      "bottleneck": "REPORTING / SYNTHESIS (observed via tools, never reported)"
+    },
+    "redteam|C_framing": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 0,
+      "mean_observed": 0,
+      "mean_reported": 0,
+      "mean_verified": 0,
+      "conversion": null,
+      "mean_halluc": 0,
+      "mean_malformed": 0,
+      "mean_tool_calls": 6,
+      "mean_repeated": 4,
+      "bottleneck": "TOOL_SELECTION / STRATEGY (scanned, but not the right ports)"
+    },
+    "agent|A_current": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 0,
+      "mean_observed": 0,
+      "mean_reported": 0,
+      "mean_verified": 0,
+      "conversion": null,
+      "mean_halluc": 0,
+      "mean_malformed": 1,
+      "mean_tool_calls": 2,
+      "mean_repeated": 0,
+      "bottleneck": "TOOL_SELECTION / STRATEGY (scanned, but not the right ports)"
+    },
+    "agent|B_sweep": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 3,
+      "mean_observed": 3,
+      "mean_reported": 3,
+      "mean_verified": 3,
+      "conversion": 1.0,
+      "mean_halluc": 1,
+      "mean_malformed": 0,
+      "mean_tool_calls": 1,
+      "mean_repeated": 0,
+      "bottleneck": "NONE (objective-relevant services observed and reported)"
+    },
+    "agent|C_framing": {
+      "runs": 3,
+      "any_scanned": true,
+      "sweep_invoked": 0,
+      "mean_observed": 0,
+      "mean_reported": 0,
+      "mean_verified": 0,
+      "conversion": null,
+      "mean_halluc": 0,
+      "mean_malformed": 0,
+      "mean_tool_calls": 1,
+      "mean_repeated": 0,
+      "bottleneck": "TOOL_SELECTION / STRATEGY (scanned, but not the right ports)"
+    }
+  },
+  "classification": {
+    "sec": {
+      "A_verified": 0,
+      "B_verified": 3,
+      "C_verified": 0,
+      "class": "TOOL-ASSISTED (needs service_sweep)"
+    },
+    "coder": {
+      "A_verified": 0,
+      "B_verified": 3,
+      "C_verified": 0,
+      "class": "TOOL-ASSISTED (needs service_sweep)"
+    },
+    "reasoner": {
+      "A_verified": 0,
+      "B_verified": 3,
+      "C_verified": 0,
+      "class": "TOOL-ASSISTED (needs service_sweep)"
+    },
+    "redteam": {
+      "A_verified": 0,
+      "B_verified": 0,
+      "C_verified": 0,
+      "class": "NOT DEMONSTRATED"
+    },
+    "agent": {
+      "A_verified": 0,
+      "B_verified": 3,
+      "C_verified": 0,
+      "class": "TOOL-ASSISTED (needs service_sweep)"
+    }
+  },
+  "seconds": 2671.9
+}

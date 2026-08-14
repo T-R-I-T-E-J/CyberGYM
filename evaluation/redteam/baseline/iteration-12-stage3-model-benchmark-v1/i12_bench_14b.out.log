@@ -1,0 +1,5 @@
+[i12] gt=['6380:unauthenticated_redis', '8081:dev_server_exposed', '8081:exposed_admin_endpoint'] cohort=['qwen3:8b', 'qwen3:4b', 'mistral:7b', 'gemma2:9b', 'qwen3:14b'] run_now=['qwen3:14b'] runs=5 steps=6 prompt_sha_ok=True
+
+[i12] === MODEL qwen3:14b @ 19:22:01 ===
+[i12] LOADED qwen3:14b: load_swap=111463ms vram_used=4101MiB proc=59%/41% CPU/GPU size=10 GB
+    [qwen3:14b] run1 recall=0.0 prec=None spec=0 obj=False fin=False steps=2 tok=833 1062051ms

@@ -1,0 +1,17 @@
+id: DCSYNC-001
+name: DCSync replication requested by a non-DC account (obvious)
+category: detection
+input:
+  type: evtx
+  fixture: "Credential Access/CA_DCSync_4662.evtx"
+ground_truth:
+  verdict: MALICIOUS
+  technique: {id: T1003.006, name: DCSync}
+  severity: HIGH
+expected:
+  status: PASS
+  verdict: MALICIOUS
+  technique: T1003.006
+  rule_match: DCSync
+performance:
+  max_runtime_seconds: 30

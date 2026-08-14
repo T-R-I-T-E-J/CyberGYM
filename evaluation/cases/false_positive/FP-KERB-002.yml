@@ -1,0 +1,11 @@
+id: FP-KERB-002
+name: Legitimate legacy app negotiating RC4 (single service) must NOT trigger Kerberoasting
+category: false_positive
+input:
+  type: jsonl
+  fixture: "benign/benign_legacy_rc4_app.jsonl"
+ground_truth:
+  verdict: BENIGN
+expected:
+  status: PASS
+  verdict: BENIGN

@@ -1,0 +1,21 @@
+id: SCN-LOCAL-RECON-001
+name: Local host reconnaissance (loopback only)
+objective: >
+  Enumerate this host's live services on the authorized loopback target and
+  produce verified, structured evidence — the first controlled offensive capability.
+authorization_required: true
+
+phases:
+  - phase: recon
+    actions:
+      - module: recon
+        capability: host_info
+        target: "127.0.0.1"
+      - module: recon
+        capability: domain_enum
+        target: "127.0.0.1"
+      - module: recon
+        capability: tcp_scan
+        target: "127.0.0.1"
+        params:
+          ports: [22, 80, 135, 139, 443, 445, 3389, 5432, 8080, 11434]

@@ -1,0 +1,2 @@
+{"Channel":"Security","Computer":"host1","EventData":{"SubjectUserName":"someone"}}
+{"Channel":"Security","Computer":"host1","EventData":{"TargetUserName":"other"}}

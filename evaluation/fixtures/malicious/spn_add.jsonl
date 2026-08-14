@@ -1,0 +1,1 @@
+{"EventID":"5136","Channel":"Security","Computer":"DC1.corp.local","EventData":{"SubjectUserName":"attacker","ObjectClass":"user","ObjectDN":"CN=svcvictim,CN=Users,DC=corp,DC=local","AttributeLDAPDisplayName":"servicePrincipalName","AttributeValue":"MSSQLSvc/fake.corp.local:1433","OperationType":"%%14674"}}

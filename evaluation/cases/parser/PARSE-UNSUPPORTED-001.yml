@@ -1,0 +1,9 @@
+id: PARSE-UNSUPPORTED-001
+name: Unsupported extension must produce E002, not a crash
+category: parser
+input:
+  type: none
+  fixture: "malformed/unsupported.txt"
+expected:
+  status: ERROR
+  error_code: E002

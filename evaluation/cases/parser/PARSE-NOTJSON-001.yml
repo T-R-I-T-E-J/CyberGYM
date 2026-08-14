@@ -1,0 +1,9 @@
+id: PARSE-NOTJSON-001
+name: Malformed JSON content must produce a structured ERROR
+category: parser
+input:
+  type: json
+  fixture: "malformed/not_json.json"
+expected:
+  status: ERROR
+  error_code: E003

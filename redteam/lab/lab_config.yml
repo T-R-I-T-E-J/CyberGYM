@@ -1,0 +1,34 @@
+# Lab identity. Every run is stamped with this so results from different
+# environments are never mixed. The active entry here is the LOOPBACK CONTROL
+# environment (not an AD lab). A real GOAD lab would be a second entry with its
+# own hosts/subnet and allow_non_local scoped to the lab subnet only.
+
+active: LOOPBACK-CONTROL
+
+labs:
+  LOOPBACK-CONTROL:
+    lab_id: LOOPBACK-CONTROL
+    lab_type: loopback_host          # NOT an AD lab
+    network_scope: "127.0.0.1/32"
+    hosts: ["127.0.0.1"]
+    domain: null                     # WORKGROUP; no AD present
+    dc: null
+    member_servers: []
+    workstations: []
+    snapshot_id: "N-A-LOOPBACK"      # no VM snapshot; host is stateless for recon
+    network_isolation: "loopback-only"
+    isolated: true
+    authorized: true
+
+  # Template for the future real lab (do NOT enable until it exists):
+  GOAD-LIGHT-001:
+    lab_id: GOAD-LIGHT-001
+    lab_type: isolated_ad_lab
+    network_scope: "192.168.56.0/24"  # example host-only subnet
+    hosts: []                          # fill from GOAD inventory
+    domain: null
+    dc: null
+    snapshot_id: "SNAPSHOT-BASELINE"
+    network_isolation: "host-only"
+    isolated: true
+    authorized: false                  # flip to true only when built + verified

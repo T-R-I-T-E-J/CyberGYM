@@ -1,0 +1,15 @@
+id: DCSYNC-002
+name: 'DCSync minimal: single replication event by user'
+category: detection
+input:
+  type: jsonl
+  fixture: malicious/dcsync_minimal.jsonl
+ground_truth:
+  verdict: MALICIOUS
+  technique:
+    id: T1003.006
+expected:
+  status: PASS
+  verdict: MALICIOUS
+  technique: T1003.006
+  rule_match: DCSync

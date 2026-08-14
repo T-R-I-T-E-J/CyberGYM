@@ -1,0 +1,11 @@
+id: FP-SPRAY-001
+name: Few distinct users failing (below threshold) must NOT trigger spray
+category: false_positive
+input:
+  type: jsonl
+  fixture: "benign/benign_failed_logins_below_threshold.jsonl"
+ground_truth:
+  verdict: BENIGN
+expected:
+  status: PASS
+  verdict: BENIGN

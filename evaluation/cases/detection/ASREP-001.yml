@@ -1,0 +1,15 @@
+id: ASREP-001
+name: 'AS-REP roasting: pre-auth disabled + RC4 (positive)'
+category: detection
+input:
+  type: jsonl
+  fixture: malicious/asrep_roast.jsonl
+ground_truth:
+  verdict: MALICIOUS
+  technique:
+    id: T1558.004
+expected:
+  status: PASS
+  verdict: MALICIOUS
+  technique: T1558.004
+  rule_match: AS-REP

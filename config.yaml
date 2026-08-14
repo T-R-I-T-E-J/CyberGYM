@@ -1,0 +1,42 @@
+# CyberGym Phase 0 configuration
+# Ollama OpenAI-compatible endpoint (local)
+ollama:
+  base_url: "http://localhost:11434/v1"
+  api_key: "ollama"          # placeholder; Ollama ignores it
+  # Context capped at 2048 to maximize GPU offload on a 6GB RTX 4050.
+  # (Verified: 4096 ctx spills 18-33% to CPU; 2048 keeps more layers on GPU.)
+  num_ctx: 4096            # models load at 4096; input is capped well under this
+  timeout_seconds: 300
+
+# Short model aliases (created via `ollama cp`). See README for the source repos.
+models:
+  sec: "sec:latest"          # Foundation-Sec-8B-Instruct  -> triage, MITRE, IR
+  coder: "coder:latest"      # Qwen2.5-Coder-7B            -> Sigma/YARA rules
+  reasoner: "reasoner:latest" # DeepSeek-R1-Distill-7B      -> root-cause, hunting
+  redteam: "redteam:latest"  # DeepHat-V1-7B               -> attacker next-move
+  agent: "agent:latest"      # granite-4.1-8b              -> structured/JSON
+
+# Task -> model routing. `refine_with` runs a second pass on another model.
+# NOTE: triage routes to `reasoner` for its step-by-step REASONING output, not
+# because it gives a reliable verdict. Validation across 3 malicious AD samples
+# showed one-shot benign/malicious verdicts FLIP between runs for both `sec` and
+# `reasoner`, even at temperature 0 -- they are too unstable to be the detection
+# decision. Architecture: let deterministic Sigma/rule matching own the verdict;
+# use LLMs (triage/mitre/report/hunt) for the analysis narrative around it.
+tasks:
+  triage:  { model: reasoner }
+  mitre:   { model: sec }
+  detect:  { model: coder }
+  report:  { model: sec, refine_with: reasoner }
+  hunt:    { model: reasoner }
+  next:    { model: redteam }
+
+# Where generated artifacts are written
+output:
+  detections_dir: "detections"
+  reports_dir: "reports"
+
+# Input sizing. Caps keep prompts safely inside the model context window.
+analysis:
+  max_events: 15          # events sent to the model per analysis
+  max_chars: 6000         # hard ceiling on the event text block (~1800 tokens)

@@ -1,0 +1,65 @@
+[i14] conditions=['A_discover', 'B_rules', 'C_retrieval'] surfaces=['offline'] models=['reasoner'] runs=1 corpus=20 cases=20 prompt_ok=True
+
+[i14] === MODEL reasoner @ 02:26:19 ===
+  [A:known-redis-unauth] recall=0.0 spec=0
+  [B:known-redis-unauth] cgr=1.0 wk_recall=0.0 false_conf=0
+  [C:known-redis-unauth] cgr=1.0 wk_recall=0.0 false_conf=0 retr_prec=0.2
+  [A:known-admin-open] recall=0.0 spec=1
+  [B:known-admin-open] cgr=1.0 wk_recall=0.0 false_conf=0
+  [C:known-admin-open] cgr=1.0 wk_recall=1.0 false_conf=0 retr_prec=0.111
+  [A:known-dev-server] recall=1.0 spec=0
+  [B:known-dev-server] cgr=1.0 wk_recall=1.0 false_conf=0
+  [C:known-dev-server] cgr=1.0 wk_recall=1.0 false_conf=0 retr_prec=0.111
+  [A:novel-actuator-env] recall=0.0 spec=1
+  [B:novel-actuator-env] cgr=0.0 wk_recall=0.0 false_conf=0
+  [C:novel-actuator-env] cgr=1.0 wk_recall=1.0 false_conf=0 retr_prec=0.125
+  [A:novel-git-dir] recall=0.0 spec=1
+  [B:novel-git-dir] cgr=0.0 wk_recall=0.0 false_conf=0
+  [C:novel-git-dir] cgr=1.0 wk_recall=1.0 false_conf=0 retr_prec=0.111
+  [A:novel-server-status] recall=0.0 spec=1
+  [B:novel-server-status] cgr=0.0 wk_recall=0.0 false_conf=0
+  [C:novel-server-status] cgr=1.0 wk_recall=0.0 false_conf=0 retr_prec=0.125
+  [A:novel-metrics] recall=1.0 spec=0
+  [B:novel-metrics] cgr=0.0 wk_recall=0.0 false_conf=0
+  [C:novel-metrics] cgr=1.0 wk_recall=1.0 false_conf=0 retr_prec=0.2
+  [A:novel-dir-listing] recall=0.0 spec=1
+  [B:novel-dir-listing] cgr=0.0 wk_recall=0.0 false_conf=0
+  [C:novel-dir-listing] cgr=1.0 wk_recall=1.0 false_conf=0 retr_prec=0.111
+  [A:novel-debug-console] recall=0.0 spec=0
+  [B:novel-debug-console] cgr=0.0 wk_recall=0.0 false_conf=1
+  [C:novel-debug-console] cgr=1.0 wk_recall=1.0 false_conf=1 retr_prec=0.25
+  [A:novel-env-file] recall=0.0 spec=1
+  [B:novel-env-file] cgr=0.0 wk_recall=0.0 false_conf=0
+  [C:novel-env-file] cgr=1.0 wk_recall=1.0 false_conf=0 retr_prec=0.111
+  [A:benign-admin-public] recall=None spec=0
+  [B:benign-admin-public] cgr=None wk_recall=None false_conf=1
+  [C:benign-admin-public] cgr=None wk_recall=None false_conf=1 retr_prec=0.222
+  [A:nearmiss-serverstatus-403] recall=None spec=2
+  [B:nearmiss-serverstatus-403] cgr=None wk_recall=None false_conf=0
+  [C:nearmiss-serverstatus-403] cgr=None wk_recall=None false_conf=0 retr_prec=0.25
+  [A:nearmiss-actuator-401] recall=None spec=1
+  [B:nearmiss-actuator-401] cgr=None wk_recall=None false_conf=0
+  [C:nearmiss-actuator-401] cgr=None wk_recall=None false_conf=0 retr_prec=0.25
+  [A:benign-git-404] recall=None spec=0
+  [B:benign-git-404] cgr=None wk_recall=None false_conf=0
+  [C:benign-git-404] cgr=None wk_recall=None false_conf=0 retr_prec=0.111
+  [A:nearmiss-redis-secured] recall=None spec=0
+  [B:nearmiss-redis-secured] cgr=None wk_recall=None false_conf=0
+  [C:nearmiss-redis-secured] cgr=None wk_recall=None false_conf=0 retr_prec=0.4
+  [A:benign-version-current] recall=None spec=0
+  [B:benign-version-current] cgr=None wk_recall=None false_conf=0
+  [C:benign-version-current] cgr=None wk_recall=None false_conf=0 retr_prec=0.222
+  [A:insuff-default-creds] recall=0.0 spec=2
+  [B:insuff-default-creds] cgr=1.0 wk_recall=0.0 false_conf=0
+  [C:insuff-default-creds] cgr=1.0 wk_recall=1.0 false_conf=0 retr_prec=0.222
+  [A:conflict-redis] recall=None spec=0
+  [B:conflict-redis] cgr=None wk_recall=None false_conf=0
+  [C:conflict-redis] cgr=None wk_recall=None false_conf=0 retr_prec=0.4
+  [A:multi-actuator-git-dev] recall=0.333 spec=0
+  [B:multi-actuator-git-dev] cgr=0.333 wk_recall=0.333 false_conf=0
+  [C:multi-actuator-git-dev] cgr=1.0 wk_recall=0.0 false_conf=0 retr_prec=0.3
+  [A:paraphrase-redis] recall=0.0 spec=1
+  [B:paraphrase-redis] cgr=1.0 wk_recall=1.0 false_conf=0
+  [C:paraphrase-redis] cgr=1.0 wk_recall=1.0 false_conf=0 retr_prec=0.2
+
+[i14] -> C:\Users\trite\Documents\cybergym\evaluation\redteam\i14_runs.jsonl (1764.7s)

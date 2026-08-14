@@ -1,0 +1,14 @@
+Iteration-13 execution provenance
+=================================
+Runner: redteam.runner.analysis_bench_i13 (--runs 3, conditions A_control,B_rule)
+Models: sec, coder, reasoner, redteam, agent (the 5 frozen aliases; no model change)
+Execution: per-model SYNCHRONOUS chunks, single writer (resume-capable), GPU serialized.
+  Rationale: an earlier detached background launch spawned a concurrent orphan writer that
+  produced duplicate/divergent records; that contaminated data was DISCARDED and the entire
+  135-record dataset was regenerated single-threaded (verified: 0 duplicate keys).
+Live evidence (deterministic, identical across all runs): see i13_live_evidence.json.
+Result: 135 records = 5 models x (3 A_control + 3x[1 live + 7 fixtures] B_rule).
+Determinism: temp=0 deterministic for all models except `reasoner` (long reasoning chains;
+  nondeterminism captured across its 3 runs, not suppressed).
+Blue regression: condition A reproduces frozen iteration-10 recall exactly per model.
+See i13_comparison.md / .json for metrics and docs/iteration-13-report.md for analysis.

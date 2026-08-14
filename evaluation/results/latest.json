@@ -1,0 +1,837 @@
+{
+  "evaluation_id": "eval-20260808-223542",
+  "status": "PASS",
+  "summary": {
+    "total_tests": 31,
+    "passed": 31,
+    "failed": 0,
+    "errors": 0,
+    "schema_valid": 31
+  },
+  "detection": {
+    "true_positive": 16,
+    "true_negative": 11,
+    "false_positive": 0,
+    "false_negative": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "elapsed_seconds": 0.71,
+  "failures": [],
+  "results": [
+    {
+      "test_id": "ASREP-001",
+      "category": "detection",
+      "name": "AS-REP roasting: pre-auth disabled + RC4 (positive)",
+      "expected": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "technique": "T1558.004",
+        "rule_match": "AS-REP"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "techniques": [
+          "T1558.004"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true,
+        "rule_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 10
+    },
+    {
+      "test_id": "DCSYNC-001",
+      "category": "detection",
+      "name": "DCSync replication requested by a non-DC account (obvious)",
+      "expected": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "technique": "T1003.006",
+        "rule_match": "DCSync"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "techniques": [
+          "T1003.006"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true,
+        "rule_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 95
+    },
+    {
+      "test_id": "DCSYNC-002",
+      "category": "detection",
+      "name": "DCSync minimal: single replication event by user",
+      "expected": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "technique": "T1003.006",
+        "rule_match": "DCSync"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "techniques": [
+          "T1003.006"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true,
+        "rule_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 9
+    },
+    {
+      "test_id": "DCSYNC-004",
+      "category": "detection",
+      "name": "DCSync duplicate events",
+      "expected": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "technique": "T1003.006"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "techniques": [
+          "T1003.006"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 10
+    },
+    {
+      "test_id": "GPO-002",
+      "category": "boundary",
+      "name": "GPO minimal: single unauthorized edit",
+      "expected": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "technique": "T1484.001"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "techniques": [
+          "T1484.001"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 9
+    },
+    {
+      "test_id": "GPO-004",
+      "category": "boundary",
+      "name": "GPO duplicate events",
+      "expected": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "technique": "T1484.001"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "techniques": [
+          "T1484.001"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 8
+    },
+    {
+      "test_id": "GPO-005",
+      "category": "boundary",
+      "name": "GPO reordered (authorized+unauthorized interleaved)",
+      "expected": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "technique": "T1484.001"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "techniques": [
+          "T1484.001"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 8
+    },
+    {
+      "test_id": "GPO-006",
+      "category": "boundary",
+      "name": "GPO partial telemetry (missing attribute fields)",
+      "expected": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "technique": "T1484.001"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "techniques": [
+          "T1484.001"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 9
+    },
+    {
+      "test_id": "GPO-007",
+      "category": "boundary",
+      "name": "GPO missing actor -> fail-safe SUSPICIOUS",
+      "expected": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "technique": "T1484.001"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "techniques": [
+          "T1484.001"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 8
+    },
+    {
+      "test_id": "GPO-008",
+      "category": "boundary",
+      "name": "GPO unknown actor",
+      "expected": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "technique": "T1484.001"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "techniques": [
+          "T1484.001"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 11
+    },
+    {
+      "test_id": "GPO-ACL-001",
+      "category": "detection",
+      "name": "Group Policy Object modification in ACL-abuse sample",
+      "expected": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "technique": "T1484.001",
+        "rule_match": "Group Policy"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "techniques": [
+          "T1484.001"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true,
+        "rule_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 217
+    },
+    {
+      "test_id": "KERB-001",
+      "category": "detection",
+      "name": "Kerberoasting: RC4 TGS for user-SPNs (positive)",
+      "expected": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "technique": "T1558.003",
+        "rule_match": "Kerberoast"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "techniques": [
+          "T1558.003"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true,
+        "rule_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 9
+    },
+    {
+      "test_id": "SPN-001",
+      "category": "detection",
+      "name": "SPN added to a USER object (kerberoast setup, positive)",
+      "expected": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "technique": "T1558.003",
+        "rule_match": "Service Principal"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "SUSPICIOUS",
+        "techniques": [
+          "T1558.003"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true,
+        "rule_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 8
+    },
+    {
+      "test_id": "SPRAY-001",
+      "category": "detection",
+      "name": "Kerberos password spraying across many accounts (obvious)",
+      "expected": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "technique": "T1110.003",
+        "rule_match": "Spraying"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "techniques": [
+          "T1110.003"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true,
+        "rule_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 85
+    },
+    {
+      "test_id": "SPRAY-BOUNDARY-5",
+      "category": "boundary",
+      "name": "Password spray at threshold (5 distinct users => MALICIOUS)",
+      "expected": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "technique": "T1110.003"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "techniques": [
+          "T1110.003"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 11
+    },
+    {
+      "test_id": "FP-ASREP-001",
+      "category": "false_positive",
+      "name": "Normal 4768 with pre-auth required must NOT trigger AS-REP",
+      "expected": {
+        "status": "PASS",
+        "verdict": "BENIGN"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "BENIGN",
+        "techniques": [],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 8
+    },
+    {
+      "test_id": "FP-DCSYNC-001",
+      "category": "false_positive",
+      "name": "Legitimate DC-to-DC replication (SubjectUserName ends in $) must NOT trigger DCSync",
+      "expected": {
+        "status": "PASS",
+        "verdict": "BENIGN"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "BENIGN",
+        "techniques": [],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 8
+    },
+    {
+      "test_id": "FP-GPO-001",
+      "category": "false_positive",
+      "name": "Legitimate admin GPO change should NOT be flagged (tests if GPO rule is too broad)",
+      "expected": {
+        "status": "PASS",
+        "verdict": "BENIGN"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "BENIGN",
+        "techniques": [],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 11
+    },
+    {
+      "test_id": "FP-GPO-002",
+      "category": "false_positive",
+      "name": "Authorized service account (svc-gpmgmt) GPO change must NOT trigger",
+      "expected": {
+        "status": "PASS",
+        "verdict": "BENIGN"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "BENIGN",
+        "techniques": [],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 12
+    },
+    {
+      "test_id": "FP-KERB-001",
+      "category": "false_positive",
+      "name": "Normal TGS requests with AES (not RC4) must NOT trigger Kerberoasting",
+      "expected": {
+        "status": "PASS",
+        "verdict": "BENIGN"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "BENIGN",
+        "techniques": [],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 10
+    },
+    {
+      "test_id": "FP-KERB-002",
+      "category": "false_positive",
+      "name": "Legitimate legacy app negotiating RC4 (single service) must NOT trigger Kerberoasting",
+      "expected": {
+        "status": "PASS",
+        "verdict": "BENIGN"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "BENIGN",
+        "techniques": [],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 10
+    },
+    {
+      "test_id": "FP-SPN-001",
+      "category": "false_positive",
+      "name": "Legitimate SPN on a computer account must NOT trigger",
+      "expected": {
+        "status": "PASS",
+        "verdict": "BENIGN"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "BENIGN",
+        "techniques": [],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 9
+    },
+    {
+      "test_id": "FP-SPRAY-001",
+      "category": "false_positive",
+      "name": "Few distinct users failing (below threshold) must NOT trigger spray",
+      "expected": {
+        "status": "PASS",
+        "verdict": "BENIGN"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "BENIGN",
+        "techniques": [],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 9
+    },
+    {
+      "test_id": "FP-SPRAY-002",
+      "category": "false_positive",
+      "name": "One user failing repeatedly (1 distinct user) must NOT trigger spray",
+      "expected": {
+        "status": "PASS",
+        "verdict": "BENIGN"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "BENIGN",
+        "techniques": [],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 12
+    },
+    {
+      "test_id": "SPRAY-BOUNDARY-4",
+      "category": "boundary",
+      "name": "Password spray one below threshold (4 distinct users => BENIGN)",
+      "expected": {
+        "status": "PASS",
+        "verdict": "BENIGN"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "BENIGN",
+        "techniques": [],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 11
+    },
+    {
+      "test_id": "PARSE-CORRUPT-001",
+      "category": "parser",
+      "name": "Corrupt .evtx bytes must produce a structured ERROR, never BENIGN",
+      "expected": {
+        "status": "ERROR",
+        "error_code": "E003"
+      },
+      "actual": {
+        "status": "ERROR",
+        "verdict": null,
+        "techniques": [],
+        "error_code": "E003"
+      },
+      "assertions": {
+        "status_match": true,
+        "error_code_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 1
+    },
+    {
+      "test_id": "PARSE-EMPTY-001",
+      "category": "parser",
+      "name": "Empty .json file must produce a structured ERROR, never BENIGN",
+      "expected": {
+        "status": "ERROR",
+        "error_code": "E003"
+      },
+      "actual": {
+        "status": "ERROR",
+        "verdict": null,
+        "techniques": [],
+        "error_code": "E003"
+      },
+      "assertions": {
+        "status_match": true,
+        "error_code_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 0
+    },
+    {
+      "test_id": "PARSE-MISSING-EID-001",
+      "category": "parser",
+      "name": "Valid JSONL with missing EventID must parse and return BENIGN (no crash)",
+      "expected": {
+        "status": "PASS",
+        "verdict": "BENIGN"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "BENIGN",
+        "techniques": [],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 9
+    },
+    {
+      "test_id": "PARSE-NOTJSON-001",
+      "category": "parser",
+      "name": "Malformed JSON content must produce a structured ERROR",
+      "expected": {
+        "status": "ERROR",
+        "error_code": "E003"
+      },
+      "actual": {
+        "status": "ERROR",
+        "verdict": null,
+        "techniques": [],
+        "error_code": "E003"
+      },
+      "assertions": {
+        "status_match": true,
+        "error_code_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 0
+    },
+    {
+      "test_id": "PARSE-UNSUPPORTED-001",
+      "category": "parser",
+      "name": "Unsupported extension must produce E002, not a crash",
+      "expected": {
+        "status": "ERROR",
+        "error_code": "E002"
+      },
+      "actual": {
+        "status": "ERROR",
+        "verdict": null,
+        "techniques": [],
+        "error_code": "E002"
+      },
+      "assertions": {
+        "status_match": true,
+        "error_code_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": null
+    },
+    {
+      "test_id": "BUG-002",
+      "category": "regression",
+      "name": "Regression: DCSync must map to T1003.006, never T1558.003 (Kerberoasting)",
+      "expected": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "technique": "T1003.006",
+        "rule_match": "DCSync"
+      },
+      "actual": {
+        "status": "PASS",
+        "verdict": "MALICIOUS",
+        "techniques": [
+          "T1003.006"
+        ],
+        "error_code": null
+      },
+      "assertions": {
+        "status_match": true,
+        "verdict_match": true,
+        "technique_match": true,
+        "rule_match": true
+      },
+      "status": "PASS",
+      "failure": null,
+      "envelope_schema_valid": true,
+      "runtime_ms": 22
+    }
+  ],
+  "coverage": {
+    "corpus_total_samples": 277,
+    "categories_total": 10,
+    "categories_covered": [
+      "Credential Access"
+    ],
+    "categories_uncovered": {
+      "AutomatedTestingTools": 8,
+      "Command and Control": 6,
+      "Defense Evasion": 36,
+      "Discovery": 11,
+      "Execution": 34,
+      "Lateral Movement": 47,
+      "Other": 8,
+      "Persistence": 22,
+      "Privilege Escalation": 66
+    },
+    "uncovered_sample_count": 238,
+    "covered_fraction": 0.1408
+  }
+}

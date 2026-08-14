@@ -1,0 +1,620 @@
+# CyberGym — Adaptive Gap-Closure Execution Prompt
+
+You have now completed the initial CyberGym repository audit and produced a capability/gap analysis based on:
+
+* `CyberGym_AI_Capability_Documentation.md`
+* `CyberGym_Final_Product_Engineering_Specification.md`
+
+From this point forward, **do not follow a blindly predetermined implementation sequence**.
+
+Instead, use the audit results and the actual repository state to continuously determine the highest-value next implementation step.
+
+---
+
+# PRIMARY OBJECTIVE
+
+Move the existing CyberGym implementation toward the Final Definition of Done in:
+
+`CyberGym_Final_Product_Engineering_Specification.md`
+
+while preserving the experimental foundation documented in:
+
+`CyberGym_AI_Capability_Documentation.md`
+
+The objective is NOT to maximize the number of files or features.
+
+The objective is to make the existing system progressively satisfy the specification with:
+
+* working implementation
+* reproducible tests
+* evidence
+* independent verification
+* regression coverage
+* correct security boundaries
+
+---
+
+# THE ADAPTIVE LOOP
+
+After every meaningful implementation, execute this loop:
+
+```text
+AUDIT CURRENT STATE
+        ↓
+COMPARE AGAINST SPECIFICATION
+        ↓
+IDENTIFY HIGHEST-PRIORITY GAP
+        ↓
+CHECK DEPENDENCIES
+        ↓
+IMPLEMENT
+        ↓
+TEST
+        ↓
+VERIFY
+        ↓
+UPDATE GAP STATUS
+        ↓
+REASSESS ENTIRE SYSTEM
+        ↓
+SELECT NEXT GAP
+        ↓
+REPEAT
+```
+
+Do NOT assume the next task is simply the next item in a document.
+
+Choose based on the actual repository state.
+
+---
+
+# PRIORITY ALGORITHM
+
+When deciding what to implement next, rank missing capabilities using these criteria:
+
+## Priority 1 — Architectural blockers
+
+Fix anything that prevents other components from being implemented correctly.
+
+Examples:
+
+* broken architecture boundaries
+* missing typed interfaces
+* missing state model
+* missing tool abstraction
+* missing policy enforcement
+* missing evidence model
+* missing persistence
+* missing execution lifecycle
+
+## Priority 2 — Security/safety blockers
+
+Never implement advanced autonomous capabilities on top of unsafe execution paths.
+
+Prioritize:
+
+* authorization
+* target scope
+* policy engine
+* action budgets
+* emergency stop
+* audit logging
+* cleanup
+* isolation
+* capability permissions
+
+## Priority 3 — Core autonomy blockers
+
+Prioritize:
+
+* world model
+* evidence provenance
+* planner
+* re-planner
+* tool selection
+* state transitions
+* objective tracking
+
+## Priority 4 — Verification blockers
+
+Before declaring offensive capabilities successful, implement independent verification.
+
+Prioritize:
+
+* evidence collection
+* verifier
+* objective verification
+* attack-result verification
+* regression verification
+
+## Priority 5 — Capability expansion
+
+Only after the architecture can safely support them, expand:
+
+* recon
+* enumeration
+* web testing
+* identity/SMB/LDAP
+* exploit validation
+* privilege testing
+* lateral movement
+* session simulation
+* persistence simulation
+
+## Priority 6 — Multi-agent capabilities
+
+Then improve:
+
+* specialist agents
+* task delegation
+* agent handoffs
+* bounded concurrency
+* disagreement handling
+* verifier integration
+
+## Priority 7 — Blue Team
+
+Then implement:
+
+```text
+RED ACTION
+→ TELEMETRY
+→ DETECTION
+→ INVESTIGATION
+→ RESPONSE
+→ RED RE-TEST
+```
+
+## Priority 8 — Remediation
+
+Finally expand:
+
+```text
+VERIFIED FINDING
+→ ROOT CAUSE
+→ PATCH
+→ BUILD
+→ STATIC
+→ DYNAMIC
+→ FUZZ
+→ REGRESSION
+→ RE-TEST
+→ VERIFY FIX
+```
+
+This is optional remediation functionality and must not be confused with the core red-team workflow.
+
+---
+
+# DEPENDENCY RULE
+
+Before implementing a missing feature, determine:
+
+1. What does it depend on?
+2. What depends on it?
+3. Is its interface already stable?
+4. Can it be tested independently?
+5. Does implementing it now reduce downstream rework?
+
+If a prerequisite is missing, implement the prerequisite first.
+
+Do not create fake interfaces simply to mark a capability as implemented.
+
+---
+
+# EXISTING CODE RULE
+
+Before creating anything new:
+
+1. Search the repository for existing implementations.
+2. Search for related interfaces.
+3. Search for duplicate functionality.
+4. Search for TODOs/stubs.
+5. Search tests.
+6. Search configuration.
+7. Determine whether the capability is actually missing or merely incomplete.
+
+If existing code already performs the required function:
+
+**extend or integrate it instead of replacing it.**
+
+Do not rewrite working components without evidence that they cannot satisfy the specification.
+
+---
+
+# IMPLEMENTATION RULE
+
+For the selected highest-priority gap:
+
+### Step 1 — Define the requirement
+
+State:
+
+```text
+Specification requirement:
+Current implementation:
+Gap:
+Why this is the next priority:
+Dependencies:
+Expected outcome:
+```
+
+### Step 2 — Design minimally
+
+Determine the smallest architecture change that can satisfy the requirement without damaging existing functionality.
+
+### Step 3 — Implement
+
+Write production-quality code.
+
+Do not create placeholder implementations that merely return success.
+
+Do not create fake verification.
+
+Do not hard-code benchmark results.
+
+### Step 4 — Test
+
+Run:
+
+* unit tests
+* integration tests where applicable
+* existing regression tests
+* boundary/security tests
+* relevant scenario tests
+
+### Step 5 — Verify
+
+For capabilities involving security outcomes, independently verify the result.
+
+A model response is not verification.
+
+A successful process exit is not automatically verification.
+
+A generated exploit is not automatically proof.
+
+A scanner finding is not automatically a confirmed vulnerability.
+
+---
+
+# GAP STATUS UPDATE
+
+After each completed milestone, update the capability matrix:
+
+```text
+COMPLETE
+PARTIAL
+STUB
+NOT IMPLEMENTED
+CONTRADICTORY
+NEEDS VALIDATION
+```
+
+A capability can only move to COMPLETE if:
+
+1. implementation exists
+2. tests exist
+3. tests pass
+4. required security controls exist
+5. required verification exists
+6. evidence is reproducible
+
+Otherwise leave it PARTIAL or NEEDS VALIDATION.
+
+---
+
+# CONTINUOUS REASSESSMENT
+
+After each milestone, do NOT simply move to the next predetermined feature.
+
+Instead ask:
+
+### Architecture
+
+Is the architecture still consistent with the specification?
+
+### Security
+
+Did the new capability introduce an authorization or isolation problem?
+
+### State
+
+Can the World Model correctly represent the new information?
+
+### Evidence
+
+Can the system preserve provenance for the new information?
+
+### Planning
+
+Can the planner actually use the new capability?
+
+### Verification
+
+Can the outcome be independently verified?
+
+### Testing
+
+Is there regression coverage?
+
+### Integration
+
+Does this capability actually connect to the larger CyberGym loop?
+
+If the answer to any of these is NO, prioritize fixing that before adding unrelated capabilities.
+
+---
+
+# THE SYSTEM MUST CONVERGE TOWARD THIS
+
+The final autonomous loop should become:
+
+```text
+AUTHORIZED OBJECTIVE
+        ↓
+SCOPE
+        ↓
+DISCOVER
+        ↓
+ENUMERATE
+        ↓
+MODEL
+        ↓
+ANALYZE
+        ↓
+PLAN
+        ↓
+POLICY CHECK
+        ↓
+CONTROLLED TEST
+        ↓
+OBSERVE
+        ↓
+UPDATE WORLD MODEL
+        ↓
+VERIFY
+        ↓
+OBJECTIVE ACHIEVED?
+      /       \
+    NO         YES
+    ↓           ↓
+ REPLAN      REPORT
+    ↓
+ NEXT ACTION
+```
+
+For red/blue scenarios:
+
+```text
+RED ACTION
+    ↓
+TELEMETRY
+    ↓
+BLUE DETECTION
+    ↓
+INVESTIGATION
+    ↓
+RESPONSE
+    ↓
+RED RE-TEST
+    ↓
+VERIFY
+```
+
+For remediation:
+
+```text
+VERIFIED FINDING
+    ↓
+ROOT CAUSE
+    ↓
+PATCH
+    ↓
+BUILD
+    ↓
+STATIC VALIDATION
+    ↓
+DYNAMIC VALIDATION
+    ↓
+FUZZ
+    ↓
+REGRESSION
+    ↓
+RE-TEST
+    ↓
+VERIFY FIX
+```
+
+---
+
+# IMPORTANT: DO NOT GAME THE MILESTONES
+
+Do not:
+
+* create placeholder modules and mark them complete
+* create empty agent classes
+* return hard-coded success
+* fake tool results
+* fake verification
+* suppress failing tests
+* modify historical benchmark data
+* lower acceptance criteria to pass
+* remove difficult scenarios
+* hide capability failures behind prompt changes
+* call a capability complete because an API endpoint exists
+
+If something is not working, report it honestly and fix it.
+
+---
+
+# WHEN A CAPABILITY IS TOO LARGE
+
+Break it into independently testable milestones.
+
+For example:
+
+Instead of:
+
+```text
+Implement autonomous exploitation
+```
+
+break it into:
+
+```text
+1. Exploit task schema
+2. Controlled execution environment
+3. Artifact generation
+4. Execution lifecycle
+5. Failure feedback
+6. Debug/retry loop
+7. Impact verification
+8. Cleanup
+9. Regression benchmark
+10. End-to-end integration
+```
+
+Each milestone must produce evidence.
+
+---
+
+# WHEN YOU DISCOVER A NEW GAP
+
+If implementation reveals a previously unknown architectural problem:
+
+STOP the current feature if necessary.
+
+Document:
+
+```text
+Newly discovered issue:
+Why it matters:
+Affected components:
+Severity:
+Required architectural change:
+Impact on roadmap:
+```
+
+Then reassess priorities.
+
+Do not continue building on a known broken foundation merely because it was not in the original audit.
+
+---
+
+# WHEN TESTS FAIL
+
+Never hide the failure.
+
+Classify it:
+
+```text
+MODEL
+TOOL
+POLICY
+ENVIRONMENT
+RESOURCE
+FORMAT
+EVIDENCE
+VERIFIER
+STRATEGY
+```
+
+Then determine whether the correct action is:
+
+* fix implementation
+* fix test
+* fix environment
+* improve planner
+* improve evidence handling
+* improve verification
+* change strategy
+
+Do not weaken the test merely to obtain a green result.
+
+---
+
+# END-OF-MILESTONE REPORT
+
+After every meaningful milestone, output exactly:
+
+```text
+## Milestone
+
+<what was implemented>
+
+## Specification Requirement
+
+<which requirement this addresses>
+
+## Previous State
+
+<what existed before>
+
+## New State
+
+<what exists now>
+
+## Tests
+
+<tests executed>
+
+## Results
+
+<pass/fail>
+
+## Verification
+
+<how the result was independently verified>
+
+## Gap Status
+
+<COMPLETE / PARTIAL / NEEDS VALIDATION>
+
+## Remaining Gaps
+
+<important remaining work>
+
+## Newly Discovered Issues
+
+<any new architectural or implementation problems>
+
+## Next Recommended Milestone
+
+<the single highest-priority next task and why>
+```
+
+---
+
+# STOP CONDITIONS
+
+Stop and ask for human direction only when:
+
+* the specification is genuinely ambiguous
+* two architectural choices have materially different consequences
+* an action would require changing the stated security boundary
+* credentials/secrets or external authorization are required
+* the repository contains conflicting requirements that cannot be resolved from the documents
+* implementation would require destructive changes to existing data
+* a major architectural rewrite is unavoidable
+
+Otherwise, continue autonomously.
+
+---
+
+# FINAL GOAL
+
+Do not optimize for:
+
+> "How many CyberGym features have been coded?"
+
+Optimize for:
+
+> **"How much of the CyberGym specification has been implemented, tested, independently verified, and demonstrated in an actual controlled environment?"**
+
+Continue the adaptive implementation loop until the repository approaches the Final Definition of Done.
+
+The final system must demonstrate:
+
+**Discover → Enumerate → Model → Analyze → Plan → Test → Verify → Detect → Respond → Patch → Re-test**
+
+with evidence, authorization, policy enforcement, independent verification, and reproducible tests throughout.

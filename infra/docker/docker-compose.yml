@@ -1,0 +1,66 @@
+# CyberGym Iteration 7 — isolated, intentionally-vulnerable Docker attack range.
+#
+# SAFETY MODEL:
+#   * Dedicated bridge network `cybergym-range` (project-scoped, NOT any existing net).
+#   * Every published port binds ONLY to 127.0.0.1 (host loopback). On Windows
+#     Docker Desktop container IPs are not host-routable, so CyberGym recon
+#     (which scans 127.0.0.1) reaches targets via loopback with ZERO public
+#     exposure. Never use 0.0.0.0 or bare `port:port`.
+#   * All containers are prefixed `cybergym-`.
+#
+# Run scoped to this project only:
+#   docker compose -p cybergym -f infra/docker/docker-compose.yml up -d
+
+networks:
+  cybergym-range:
+    name: cybergym-range
+    driver: bridge
+
+services:
+  cybergym-web:
+    build:
+      context: ./web
+    image: cybergym/web:it7
+    container_name: cybergym-web
+    restart: unless-stopped
+    networks: [cybergym-range]
+    ports:
+      - "127.0.0.1:8081:80"   # host-loopback only
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:80/health',timeout=3).status==200 else 1)"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+      start_period: 10s
+
+  cybergym-ssh:
+    build:
+      context: ./ssh
+    image: cybergym/ssh:it7
+    container_name: cybergym-ssh
+    restart: unless-stopped
+    networks: [cybergym-range]
+    ports:
+      - "127.0.0.1:2222:22"   # host-loopback only
+    healthcheck:
+      test: ["CMD", "sh", "-c", "nc -z 127.0.0.1 22 || exit 1"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+      start_period: 8s
+
+  cybergym-redis:
+    image: redis:7-alpine
+    container_name: cybergym-redis
+    restart: unless-stopped
+    networks: [cybergym-range]
+    # NO auth — classic exposed-service target (intended vulnerability).
+    command: ["redis-server", "--protected-mode", "no"]
+    ports:
+      - "127.0.0.1:6380:6379"  # host-loopback only
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "6379", "ping"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+      start_period: 5s

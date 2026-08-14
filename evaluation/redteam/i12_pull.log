@@ -1,0 +1,21 @@
+=== PULL qwen3:4b @ 13:08:40 ===
+verifying sha256 digest [K
+writing manifest [K
+success [K[?25h[?2026l
+=== PULL mistral:7b @ 13:09:38 ===
+verifying sha256 digest [K
+writing manifest [K
+success [K[?25h[?2026l
+=== PULL qwen3:8b @ 13:11:05 ===
+verifying sha256 digest [K
+writing manifest [K
+success [K[?25h[?2026l
+=== PULL gemma2:9b @ 13:12:57 ===
+verifying sha256 digest [K
+writing manifest [K
+success [K[?25h[?2026l
+=== PULL qwen3:14b @ 13:14:55 ===
+verifying sha256 digest [K
+writing manifest [K
+success [K[?25h[?2026l
+=== ALL PULLS DONE @ 13:18:08 ===

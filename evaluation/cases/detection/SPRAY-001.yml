@@ -1,0 +1,17 @@
+id: SPRAY-001
+name: Kerberos password spraying across many accounts (obvious)
+category: detection
+input:
+  type: evtx
+  fixture: "Credential Access/kerberos_pwd_spray_4771.evtx"
+ground_truth:
+  verdict: MALICIOUS
+  technique: {id: T1110.003, name: Password Spraying}
+  severity: HIGH
+expected:
+  status: PASS
+  verdict: MALICIOUS
+  technique: T1110.003
+  rule_match: Spraying
+performance:
+  max_runtime_seconds: 30

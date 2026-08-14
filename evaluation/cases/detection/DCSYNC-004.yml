@@ -1,0 +1,14 @@
+id: DCSYNC-004
+name: DCSync duplicate events
+category: detection
+input:
+  type: jsonl
+  fixture: malicious/dcsync_duplicate.jsonl
+ground_truth:
+  verdict: MALICIOUS
+  technique:
+    id: T1003.006
+expected:
+  status: PASS
+  verdict: MALICIOUS
+  technique: T1003.006

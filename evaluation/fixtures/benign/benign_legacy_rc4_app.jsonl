@@ -1,0 +1,2 @@
+{"EventID":"4769","EventData":{"TargetUserName":"alice@CORP.LOCAL","ServiceName":"LEGACYAPP","TicketOptions":"0x40810000","TicketEncryptionType":"0x17","IpAddress":"10.0.0.5"}}
+{"EventID":"4769","EventData":{"TargetUserName":"bob@CORP.LOCAL","ServiceName":"LEGACYAPP","TicketOptions":"0x40810000","TicketEncryptionType":"0x17","IpAddress":"10.0.0.6"}}

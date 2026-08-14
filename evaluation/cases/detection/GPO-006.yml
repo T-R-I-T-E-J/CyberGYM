@@ -1,0 +1,14 @@
+id: GPO-006
+name: GPO partial telemetry (missing attribute fields)
+category: boundary
+input:
+  type: jsonl
+  fixture: malicious/gpo_partial.jsonl
+ground_truth:
+  verdict: SUSPICIOUS
+  technique:
+    id: T1484.001
+expected:
+  status: PASS
+  verdict: SUSPICIOUS
+  technique: T1484.001

@@ -1,0 +1,26 @@
+# RED-TEAM AUTHORIZATION SCOPE
+# This file is the single source of truth for what the red-team modules may touch.
+# Nothing runs unless it is explicitly permitted here.
+#
+# SAFETY: default scope is LOOPBACK / THIS HOST ONLY. Do not add external or
+# third-party targets. Only add lab hosts you own and are explicitly authorized
+# to test. `allow_non_local` must stay false until a real authorized lab exists.
+
+authorized: true            # operator opt-in. If false, every action is BLOCKED.
+allow_non_local: false      # keep false: only loopback/self may be targeted.
+
+description: "Local-only reconnaissance scope (loopback and this host)."
+
+targets:
+  - "127.0.0.1"
+  - "::1"
+  - "localhost"
+
+enabled_modules:
+  - recon                   # Stage 1: host/port/domain discovery (read-only).
+  - enum                    # Stage 2: service/version/share/host enumeration (read-only).
+  - analysis                # Stage 3: field-backed weakness analysis (read-only; no exploitation).
+                            # Still enumeration/analysis only; no exploitation modules exist.
+  - netinfo                 # DNS tool family: forward/reverse name resolution (read-only).
+
+max_ports_per_scan: 64

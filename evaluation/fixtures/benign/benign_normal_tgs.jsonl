@@ -1,0 +1,2 @@
+{"EventID":"4769","Channel":"Security","Computer":"DC1.corp.local","EventData":{"TargetUserName":"alice@CORP.LOCAL","ServiceName":"MSSQLSvc","TicketOptions":"0x40810000","TicketEncryptionType":"0x12","IpAddress":"10.0.0.5"}}
+{"EventID":"4769","Channel":"Security","Computer":"DC1.corp.local","EventData":{"TargetUserName":"bob@CORP.LOCAL","ServiceName":"HTTP","TicketOptions":"0x40810000","TicketEncryptionType":"0x12","IpAddress":"10.0.0.6"}}

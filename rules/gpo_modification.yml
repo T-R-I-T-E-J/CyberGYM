@@ -1,0 +1,32 @@
+title: Group Policy Object Modified by Unauthorized Actor
+id: a1b2c3d4-0006-4a00-9000-000000000006
+status: experimental
+description: >
+  Detects modification of a Group Policy Object (EventID 5136 on a
+  groupPolicyContainer) by an account that is NOT an authorized GPO administrator.
+  Rationale (see docs/detection-decisions.md DEC-001): GPO-edit telemetry is
+  field-identical for legitimate and abusive changes (both bump versionNumber);
+  the only discriminator available is the actor. Fires SUSPICIOUS, not MALICIOUS,
+  because the event does not prove a malicious payload was pushed.
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: '5136'
+    ObjectClass: 'groupPolicyContainer'
+  # ENVIRONMENT ALLOWLIST — customize per deployment. These are the accounts
+  # permitted to administer Group Policy. A missing actor does NOT match here,
+  # so unknown actors fail-safe to SUSPICIOUS.
+  filter_authorized_admins:
+    SubjectUserName:
+      - 'Administrator'
+      - 'domain-admin'
+      - 'svc-gpmgmt'
+  condition: selection and not filter_authorized_admins
+falsepositives:
+  - A newly added GPO admin not yet in the allowlist (update the allowlist)
+level: medium
+tags:
+  - attack.privilege_escalation
+  - attack.t1484.001

@@ -1,0 +1,29 @@
+# Golden dataset manifest (spec §29).
+# The fixed regression benchmark. Do NOT change casually — every future change
+# must run against this set. Fixtures are referenced by the test cases in
+# evaluation/cases/. Adding/removing entries here is a deliberate, reviewed act.
+version: golden-v1
+created: 2026-08-08
+
+description: >
+  Ground-truthed fixtures spanning malicious detections, benign false-positive
+  probes, boundary conditions, malformed/parser-robustness inputs, and the first
+  regression case (BUG-002). LLM/hallucination/prompt-injection fixtures are
+  reserved for later iterations (5, 10).
+
+suites:
+  detection:      { cases: evaluation/cases/detection,      ground_truth: malicious/suspicious }
+  false_positive: { cases: evaluation/cases/false_positive, ground_truth: benign }
+  parser:         { cases: evaluation/cases/parser,         ground_truth: error/benign }
+  regression:     { cases: evaluation/cases/regression,     ground_truth: bug-fixes }
+
+fixtures:
+  malicious_real:  datasets/EVTX-ATTACK-SAMPLES   # real EVTX, subset referenced by cases
+  benign_synth:    evaluation/fixtures/benign      # hand-crafted, rule-matched
+  malicious_synth: evaluation/fixtures/malicious   # boundary positives
+  malformed:       evaluation/fixtures/malformed   # parser robustness
+
+known_gaps:
+  - No benign REAL EVTX (benign fixtures are synthetic JSONL).
+  - Coverage limited to techniques with rules (DCSync, spray, GPO, +unexercised).
+  - LLM behavior (consistency, hallucination, injection) not yet in golden set.

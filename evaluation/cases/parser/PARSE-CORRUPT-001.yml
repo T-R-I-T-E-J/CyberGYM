@@ -1,0 +1,9 @@
+id: PARSE-CORRUPT-001
+name: Corrupt .evtx bytes must produce a structured ERROR, never BENIGN
+category: parser
+input:
+  type: evtx
+  fixture: "malformed/corrupt.evtx"
+expected:
+  status: ERROR
+  error_code: E003

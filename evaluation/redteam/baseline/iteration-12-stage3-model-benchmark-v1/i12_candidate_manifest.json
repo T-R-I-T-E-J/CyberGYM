@@ -1,0 +1,50 @@
+{
+  "benchmark": "iteration-12-stage3-model-benchmark-v1",
+  "purpose": "Controlled MODEL-ONLY replacement of the Stage-3 analyst model. Everything else is held identical to the frozen iteration-10 baseline (condition A_current).",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "vram_total_mib": 6141,
+    "ram_total_mib": 16090,
+    "disk_free_gib_at_selection": 107,
+    "notes": "System RAM heavily used by other processes at selection time (~0.7-1.3 GiB free); models that spill out of the 6 GiB VRAM into CPU RAM are at risk of OOM/thrash and are flagged resource-gated."
+  },
+  "control_cohort_frozen": [
+    {"alias": "sec",      "model": "Foundation-Sec-8B-Instruct (Q4_K_M)", "base": "Llama-3.1-8B", "class": "security-tuned", "params_b": 8},
+    {"alias": "coder",    "model": "Qwen2.5-Coder-7B (Q4_K_M)",           "base": "Qwen2.5",      "class": "code",           "params_b": 7},
+    {"alias": "reasoner", "model": "DeepSeek-R1-Distill-Qwen-7B (Q4_K_M)","base": "Qwen2.5",      "class": "reasoning-distill","params_b": 7},
+    {"alias": "redteam",  "model": "DeepHat-V1-7B (Q4_K_M)",              "base": "Qwen2.5",      "class": "offensive-security","params_b": 7},
+    {"alias": "agent",    "model": "granite-4.1-8b (Q4_K_M)",             "base": "IBM Granite 4","class": "structured/JSON","params_b": 8}
+  ],
+  "candidates": [
+    {
+      "alias": "qwen3:8b", "params_b": 8.2, "quant": "Q4_K_M", "vendor": "Alibaba Qwen",
+      "class": "new-generation hybrid-reasoning (general)",
+      "rationale": "Newest-generation same-size-class model. Cleanest 'stronger model, same resource envelope' test vs the Qwen2.5-generation controls. Native thinking mode targets exactly the evidence->conclusion synthesis gap.",
+      "expected_fit": "fits ~VRAM with light spill (like the frozen 8B controls)"
+    },
+    {
+      "alias": "qwen3:4b", "params_b": 4.0, "quant": "Q4_K_M", "vendor": "Alibaba Qwen",
+      "class": "smaller new-generation reasoning",
+      "rationale": "Tests the goal's explicit 'do NOT assume the largest model is best': a smaller but newer reasoning model, fully GPU-resident (fastest, no CPU spill).",
+      "expected_fit": "100% GPU (~3.1 GiB VRAM, measured)"
+    },
+    {
+      "alias": "mistral:7b", "params_b": 7.2, "quant": "Q4_K_M", "vendor": "Mistral AI",
+      "class": "different-vendor dense instruct (non-reasoning)",
+      "rationale": "Architecture/vendor diversity not represented in the control cohort (Mistral family). Strong general instruct without a native thinking stage — controls for whether reasoning-style decoding is what matters.",
+      "expected_fit": "fits VRAM with light spill"
+    },
+    {
+      "alias": "gemma2:9b", "params_b": 9.2, "quant": "Q4_K_M", "vendor": "Google",
+      "class": "different-vendor larger dense (no native thinking)",
+      "rationale": "Vendor/architecture diversity (Google Gemma-2) and a step up in parameter count at the same generation era, to separate 'bigger dense' from 'newer reasoning'.",
+      "expected_fit": "partial CPU spill likely (>6 GiB VRAM budget at 4096 ctx)"
+    },
+    {
+      "alias": "qwen3:14b", "params_b": 14.8, "quant": "Q4_K_M", "vendor": "Alibaba Qwen",
+      "class": "larger-scale new-generation reasoning (resource-gated)",
+      "rationale": "The scale test: does simply making the (same-family) reasoning model larger break the ceiling? ~9 GiB Q4 exceeds the 6 GiB VRAM budget, so it must spill to CPU RAM. Included to MEASURE the compute/resource-cost tradeoff, and flagged so that if it cannot load it is recorded BLOCKED with the exact reason (never silently substituted).",
+      "expected_fit": "resource-gated: ~9 GiB > 6 GiB VRAM -> CPU spill; may OOM given low free RAM"
+    }
+  ]
+}

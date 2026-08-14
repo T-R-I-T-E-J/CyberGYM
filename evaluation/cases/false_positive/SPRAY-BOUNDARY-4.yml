@@ -1,0 +1,11 @@
+id: SPRAY-BOUNDARY-4
+name: Password spray one below threshold (4 distinct users => BENIGN)
+category: boundary
+input:
+  type: jsonl
+  fixture: "benign/spray_boundary_4users.jsonl"
+ground_truth:
+  verdict: BENIGN
+expected:
+  status: PASS
+  verdict: BENIGN

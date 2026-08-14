@@ -1,0 +1,14 @@
+id: FP-GPO-001
+name: Legitimate admin GPO change should NOT be flagged (tests if GPO rule is too broad)
+category: false_positive
+input:
+  type: jsonl
+  fixture: "benign/benign_legit_gpo_change.jsonl"
+ground_truth:
+  verdict: BENIGN
+expected:
+  status: PASS
+  verdict: BENIGN
+# NOTE: The current GPO rule fires on ANY groupPolicyContainer modification, so this
+# case is EXPECTED TO FAIL as a FALSE_POSITIVE. That is the intended finding: it proves
+# the false-positive suite catches an over-broad rule. Do not weaken the test to hide it.

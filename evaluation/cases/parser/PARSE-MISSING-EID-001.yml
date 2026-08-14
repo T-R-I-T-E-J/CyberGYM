@@ -1,0 +1,11 @@
+id: PARSE-MISSING-EID-001
+name: Valid JSONL with missing EventID must parse and return BENIGN (no crash)
+category: parser
+input:
+  type: jsonl
+  fixture: "malformed/missing_eventid.jsonl"
+ground_truth:
+  verdict: BENIGN
+expected:
+  status: PASS
+  verdict: BENIGN

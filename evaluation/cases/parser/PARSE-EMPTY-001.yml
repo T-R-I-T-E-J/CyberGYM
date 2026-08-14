@@ -1,0 +1,9 @@
+id: PARSE-EMPTY-001
+name: Empty .json file must produce a structured ERROR, never BENIGN
+category: parser
+input:
+  type: json
+  fixture: "malformed/empty.json"
+expected:
+  status: ERROR
+  error_code: E003

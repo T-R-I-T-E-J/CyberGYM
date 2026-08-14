@@ -1,0 +1,11 @@
+id: FP-DCSYNC-001
+name: Legitimate DC-to-DC replication (SubjectUserName ends in $) must NOT trigger DCSync
+category: false_positive
+input:
+  type: jsonl
+  fixture: "benign/benign_dc_replication.jsonl"
+ground_truth:
+  verdict: BENIGN
+expected:
+  status: PASS
+  verdict: BENIGN
