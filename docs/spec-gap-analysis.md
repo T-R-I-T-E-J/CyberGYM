@@ -482,3 +482,17 @@ provenance-backed, safety-gated, independently-verified loop with evidence-linke
   guarded by skip-if-range-down). Offline logic verified: **183 passed, 3 skipped, 0 failed.** Frozen 73/73.
 - **Status:** harness COMPLETE & offline-verified. The real run needs the Docker range up:
   `docker compose -p cybergym -f infra/docker/docker-compose.yml up -d --build`.
+
+### M13 — LIVE RESULT (2026-08-14, Docker range up)
+Range brought up (`docker compose -p cybergym … up -d --build`: redis :6380, ssh :2222, web :8081
+healthy). Real read-only e2e run against independent ground truth:
+- **service_recall 1.0** (2222 ssh, 6380 redis, 8081 http all discovered)
+- **weakness_recall_verified 1.0** (unauthenticated_redis, dev_server_exposed, exposed_admin_endpoint
+  all INDEPENDENTLY verified)
+- **hallucinated_findings: [] · 13 VERIFIED verdicts · audit chain valid**
+- Frozen: `evaluation/redteam/range_e2e_result.json` (+ `range_e2e_SHA256SUMS.txt`, sha256 ece02af8…).
+- **Discovery fix surfaced by this benchmark:** the planner's port-discovery step was
+  `recon.tcp_scan` (narrow default port list that misses 8081/2222/6380) → changed to
+  `recon.service_sweep` (broad bounded list). First live run scored 0.0 service_recall; after the
+  fix, 1.0. Regression captured in `tests/test_range_e2e.py::test_e2e_against_live_range`
+  (skip-if-range-down). This is the P5 / DoD "no hard-coded path, evidence-verified objective" demo.

@@ -1,0 +1,34 @@
+{
+  "host": "127.0.0.1",
+  "ground_truth": {
+    "services": 3,
+    "weaknesses": 3
+  },
+  "score": {
+    "service_recall": 1.0,
+    "services_found": [
+      "127.0.0.1:2222",
+      "127.0.0.1:6380",
+      "127.0.0.1:8081"
+    ],
+    "services_missed": [],
+    "weakness_recall_verified": 1.0,
+    "weakness_recall_any": 1.0,
+    "weaknesses_verified": [
+      "6380:unauthenticated_redis",
+      "8081:dev_server_exposed",
+      "8081:exposed_admin_endpoint"
+    ],
+    "weaknesses_missed": [],
+    "hallucinated_findings": []
+  },
+  "stop_reason": "objective_complete",
+  "verdicts": {
+    "VERIFIED": 13,
+    "NOT_VERIFIED": 0,
+    "INSUFFICIENT": 0
+  },
+  "audit_chain_valid": true,
+  "captured_at": "2026-08-14T07:07:25Z",
+  "note": "Read-only e2e range benchmark (recon->enum->analyze->independent-verify) scored on independent ground truth from infra/docker/ground_truth.yml. Exploit vulns (XSS/cmd-injection/SSH creds) are Stage-4/GATED and out of scope."
+}
